@@ -169,6 +169,47 @@ export function Nfc() {
             </Reveal>
           </div>
         </div>
+
+        {/* ─── Galeria das peças ────────────────────────────────────
+            As artes são verticais (4:5) e trazem o próprio título
+            gravado, então aparecem inteiras e sem legenda por baixo.
+            Em telas estreitas viram uma faixa deslizante com encaixe;
+            a partir de `lg` cabem as cinco lado a lado. */}
+        <Reveal delay={0.1}>
+          <ul
+            className="mt-16 flex snap-x snap-mandatory gap-4 overflow-x-auto
+                       pb-2 max-lg:mask-fade-x lg:grid lg:grid-cols-5
+                       lg:overflow-visible"
+          >
+            {nfcProducts.map((product) => (
+              <li
+                key={product.title}
+                className="w-[68%] shrink-0 snap-start sm:w-[42%] lg:w-auto"
+              >
+                <figure
+                  className="group relative overflow-hidden rounded-2xl
+                             border border-white/8 bg-void
+                             transition-[transform,border-color,box-shadow] duration-500
+                             ease-[cubic-bezier(0.16,1,0.3,1)]
+                             hover:-translate-y-1 hover:border-electric/40
+                             hover:shadow-[0_22px_60px_-28px_rgba(37,99,235,0.65)]"
+                >
+                  <img
+                    src={product.art}
+                    alt={product.alt}
+                    width={1000}
+                    height={1250}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-4/5 w-full object-cover transition-transform
+                               duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]
+                               group-hover:scale-[1.04]"
+                  />
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </Container>
     </Section>
   );

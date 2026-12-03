@@ -102,9 +102,10 @@ export const contact: Contact = {
 
   /**
    * Localização apenas descritiva — não é um endereço de sede.
-   * Ex.: 'Atendimento remoto para todo o Brasil'
+   * Ex.: 'Atendimento presencial em Belo Horizonte · MG e remoto para todo o Brasil'
    */
-  location: 'Atendimento remoto para todo o Brasil',
+  location:
+    'Atendimento presencial em Belo Horizonte · MG e remoto para todo o Brasil',
 
   /** Horário de atendimento. Ex.: 'Segunda a sexta, 9h às 18h' */
   hours: '',

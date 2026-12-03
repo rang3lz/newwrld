@@ -17,6 +17,68 @@ const SRC = join(ROOT, 'Imagens');
 const OUT = join(ROOT, 'src', 'assets', 'images');
 const PUB = join(ROOT, 'public');
 
+/**
+ * As cinco artes de produto NFC são posts verticais 4:5 com o título
+ * já gravado na imagem. Cada uma rende DOIS arquivos:
+ *
+ *   • `nfc-art-*`   → a arte inteira, para a galeria da seção NFC,
+ *                     onde ela aparece grande e o texto gravado ajuda;
+ *   • `nfc-cover-*` → só o produto, recortado em 16:11 para a capa do
+ *                     card de portfólio. Sem o recorte, o título
+ *                     gravado brigaria com o título do próprio card e
+ *                     ficaria ilegível no tamanho pequeno da grade.
+ *
+ * A capa NÃO é um recorte simples. Um recorte 16:11 de uma arte 4:5
+ * ou pega o texto gravado ao lado do produto, ou fecha tanto que vira
+ * close do logotipo e a peça some. Então a capa é COMPOSTA:
+ *
+ *   fundo  → a própria arte, desfocada e escurecida até o texto virar
+ *            mancha de cor (mantém a luz e a paleta da cena original);
+ *   frente → só o produto, recortado pelo retângulo `product` e
+ *            encaixado inteiro no quadro, com as bordas esmaecidas
+ *            para a emenda com o fundo não aparecer.
+ *
+ * `product` é descrito em frações da imagem, não em pixels, para o
+ * ajuste sobreviver a uma reexportação em outra resolução.
+ */
+const COVER_ASPECT = 16 / 11; // igual ao `aspect-16/11` do ProjectCard
+const COVER_W = 1000;
+const COVER_H = Math.round(COVER_W / COVER_ASPECT);
+
+/**
+ * `product` é o retângulo da peça. Onde o texto gravado fica ao lado
+ * do produto, basta começar o retângulo depois dele. Onde texto e
+ * produto se sobrepõem — o cartão de visita é tilted e passa por
+ * baixo da legenda —, `hide` lista as áreas de texto que são
+ * dissolvidas antes do recorte.
+ *
+ * @type {{slug:string,product:{l:number,t:number,w:number,h:number},hide?:{l:number,t:number,w:number,h:number}[]}[]}
+ */
+const NFC_ART = [
+  {
+    // Texto à esquerda termina em x≈0.48; a placa começa logo depois.
+    slug: 'placa-google',
+    product: { l: 0.49, t: 0.17, w: 0.48, h: 0.6 },
+  },
+  {
+    // A palavra "Instagram" do título passa por cima da placa até
+    // y≈0.34; o quadro começa logo abaixo dela.
+    slug: 'placa-instagram',
+    product: { l: 0.45, t: 0.345, w: 0.48, h: 0.46 },
+  },
+  {
+    // O cartão atravessa a faixa da legenda: dissolver antes de cortar.
+    slug: 'cartao-visita',
+    product: { l: 0.11, t: 0.29, w: 0.79, h: 0.52 },
+    hide: [{ l: 0.02, t: 0.22, w: 0.58, h: 0.23 }],
+  },
+  { slug: 'cardapio-digital', product: { l: 0.09, t: 0.35, w: 0.79, h: 0.5 } },
+  {
+    slug: 'solucoes-personalizadas',
+    product: { l: 0.07, t: 0.4, w: 0.87, h: 0.43 },
+  },
+];
+
 /** @type {{from:string,to:string,width?:number,quality?:number,dir?:string}[]} */
 const JOBS = [
   // ── Imagens de cena (fotográficas) ───────────────────────────────
@@ -72,7 +134,166 @@ const JOBS = [
     quality: 88,
     trim: true,
   },
+
+  /* ── Artes de produto NFC ────────────────────────────────────────
+     Geradas em pares a partir de NFC_ART: a arte inteira para a
+     galeria e o recorte do produto para a capa do card. */
+  ...NFC_ART.flatMap((art) => [
+    {
+      from: `nfc-${art.slug}.webp`,
+      to: `nfc-art-${art.slug}.webp`,
+      width: 1000,
+      quality: 80,
+    },
+    {
+      from: `nfc-${art.slug}.webp`,
+      to: `nfc-cover-${art.slug}.webp`,
+      quality: 82,
+      compose: art.product,
+      hide: art.hide,
+    },
+  ]),
 ];
+
+/**
+ * Máscara retangular de bordas suaves, desenhada em SVG.
+ *
+ * O desfoque vai no próprio SVG (`feGaussianBlur`) e não encadeado no
+ * sharp: o sharp executa as operações em ordem fixa e aplicaria o
+ * `.blur()` ANTES do composite, devolvendo uma borda dura — a mesma
+ * armadilha documentada em `eraseHeroWatermark`.
+ */
+function softMask(width, height, feather) {
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+       <defs>
+         <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+           <feGaussianBlur stdDeviation="${(feather / 2).toFixed(2)}"/>
+         </filter>
+       </defs>
+       <rect x="${feather}" y="${feather}"
+             width="${width - feather * 2}" height="${height - feather * 2}"
+             fill="#fff" filter="url(#soft)"/>
+     </svg>`,
+  );
+}
+
+/**
+ * Monta a capa 16:11 do card: produto inteiro sobre o fundo borrado
+ * da própria arte. Ver o comentário de NFC_ART para o porquê.
+ */
+/**
+ * Dissolve faixas de texto gravado: desfoca e escurece a área no
+ * lugar, com as bordas esmaecidas. O fundo dessas artes é quase
+ * preto, então a mancha resultante lê como sombra, não como remendo.
+ */
+async function dissolveText(input, rects, width, height) {
+  let base = input;
+
+  for (const r of rects) {
+    const rect = {
+      left: Math.round(r.l * width),
+      top: Math.round(r.t * height),
+      width: Math.round(r.w * width),
+      height: Math.round(r.h * height),
+    };
+
+    const patch = await sharp(base)
+      .extract(rect)
+      .blur(34)
+      .modulate({ brightness: 0.5 })
+      .png()
+      .toBuffer();
+
+    /* Esmaecimento curto de propósito: quanto maior, menor a área que
+       de fato é dissolvida, e a legenda volta a aparecer nas pontas. */
+    const feather = Math.round(Math.min(rect.width, rect.height) * 0.16);
+    const feathered = await sharp(patch)
+      .composite([
+        { input: softMask(rect.width, rect.height, feather), blend: 'dest-in' },
+      ])
+      .png()
+      .toBuffer();
+
+    base = await sharp(base)
+      .composite([{ input: feathered, left: rect.left, top: rect.top }])
+      .png()
+      .toBuffer();
+  }
+
+  return base;
+}
+
+async function composeNfcCover(source, box, hide) {
+  const meta = await sharp(source).metadata();
+  const input = hide
+    ? await dissolveText(source, hide, meta.width, meta.height)
+    : source;
+
+  /* O fundo é ampliado 1,3× antes de ser recortado no centro: assim o
+     título gravado na arte sai parcialmente do quadro e o que resta
+     entra maior, onde o desfoque o dissolve de vez. Só desfocar não
+     bastava — as letras do título são grandes e sobreviviam a um blur
+     que já borrava o resto da cena. */
+  const bgScale = 1.3;
+  const wide = await sharp(input)
+    .resize({
+      width: Math.round(COVER_W * bgScale),
+      height: Math.round(COVER_H * bgScale),
+      fit: 'cover',
+      position: 'centre',
+    })
+    .blur(46)
+    .modulate({ brightness: 0.5 })
+    .toBuffer();
+
+  const background = await sharp(wide)
+    .extract({
+      left: Math.round((COVER_W * bgScale - COVER_W) / 2),
+      top: Math.round((COVER_H * bgScale - COVER_H) / 2),
+      width: COVER_W,
+      height: COVER_H,
+    })
+    .toBuffer();
+
+  /* `fit: 'inside'` garante que a peça entre inteira: a folga de 8%
+     na largura e 6% na altura evita que ela encoste na moldura do
+     card, onde a borda esmaecida ficaria visível. */
+  const product = await sharp(input)
+    .extract({
+      left: Math.round(box.l * meta.width),
+      top: Math.round(box.t * meta.height),
+      width: Math.round(box.w * meta.width),
+      height: Math.round(box.h * meta.height),
+    })
+    .resize({
+      width: Math.round(COVER_W * 0.84),
+      height: Math.round(COVER_H * 0.88),
+      fit: 'inside',
+    })
+    .png()
+    .toBuffer();
+
+  const { width: pw, height: ph } = await sharp(product).metadata();
+
+  const feathered = await sharp(product)
+    .composite([
+      { input: softMask(pw, ph, Math.round(Math.min(pw, ph) * 0.07)), blend: 'dest-in' },
+    ])
+    .png()
+    .toBuffer();
+
+  return sharp(background)
+    .composite([
+      {
+        input: feathered,
+        left: Math.round((COVER_W - pw) / 2),
+        top: Math.round((COVER_H - ph) / 2),
+      },
+    ])
+    .png()
+    .toBuffer();
+}
 
 /** Versões reduzidas usadas como placeholder de carregamento (LQIP). */
 const LQIP = ['hero-lampada-holografica.webp', 'nfc-aproximacao.webp'];
@@ -150,9 +371,10 @@ async function run() {
   await mkdir(PUB, { recursive: true });
 
   for (const job of JOBS) {
-    const input = job.eraseWatermark
-      ? await eraseHeroWatermark(join(SRC, job.from))
-      : join(SRC, job.from);
+    let input = join(SRC, job.from);
+    if (job.eraseWatermark) input = await eraseHeroWatermark(input);
+    if (job.compose) input = await composeNfcCover(input, job.compose, job.hide);
+
     const output = join(OUT, job.to);
     const img = sharp(input).rotate();
     // `trim` remove a moldura transparente das artes de logo para que o

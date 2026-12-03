@@ -115,7 +115,18 @@ export function ProjectDialog({ project, onClose }: Props) {
               {/* Capa mais larga que a do card: os mockups têm tamanho
                   fixo, então um quadro 16:9 aqui sobraria de altura. */}
               <div className="group relative aspect-21/9 overflow-hidden border-b border-white/8">
-                <ProjectMockup project={project} />
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.alt ?? ''}
+                    width={1000}
+                    height={688}
+                    decoding="async"
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  <ProjectMockup project={project} />
+                )}
               </div>
 
               <div className="p-7 sm:p-9">
@@ -147,21 +158,23 @@ export function ProjectDialog({ project, onClose }: Props) {
                   ))}
                 </ul>
 
-                <p
-                  className="mt-8 flex gap-3 rounded-xl border border-amber-300/18
-                           bg-amber-200/[0.045] p-4 text-[0.8125rem]
-                           leading-relaxed text-amber-100/70"
-                >
-                  <Info
-                    aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-amber-200/80"
-                  />
-                  <span>
-                    Peça conceitual produzida pela NEW WRLD para demonstração de
-                    linguagem visual e escopo. Não corresponde a um cliente,
-                    contrato ou resultado real.
-                  </span>
-                </p>
+                {project.concept && (
+                  <p
+                    className="mt-8 flex gap-3 rounded-xl border border-amber-300/18
+                             bg-amber-200/[0.045] p-4 text-[0.8125rem]
+                             leading-relaxed text-amber-100/70"
+                  >
+                    <Info
+                      aria-hidden="true"
+                      className="mt-0.5 size-4 shrink-0 text-amber-200/80"
+                    />
+                    <span>
+                      Peça conceitual produzida pela NEW WRLD para demonstração de
+                      linguagem visual e escopo. Não corresponde a um cliente,
+                      contrato ou resultado real.
+                    </span>
+                  </p>
+                )}
 
                 <LinkButton
                   href="#contato"

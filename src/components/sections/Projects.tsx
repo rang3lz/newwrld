@@ -47,18 +47,34 @@ function ProjectCard({
       >
         {/* ── Capa ─────────────────────────────────────────────── */}
         <div className="relative aspect-16/11 overflow-hidden border-b border-white/6">
-          <ProjectMockup project={project} />
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.alt ?? ''}
+              width={1000}
+              height={688}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover transition-transform duration-700
+                         ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+            />
+          ) : (
+            <ProjectMockup project={project} />
+          )}
 
-          {/* Selo de conceito — sempre visível, nunca ambíguo */}
-          <span
-            className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5
-                       rounded-full border border-amber-300/25 bg-amber-200/10
-                       px-2.5 py-1 text-[0.625rem] font-semibold uppercase
-                       tracking-[0.14em] text-amber-200/90 backdrop-blur-md"
-          >
-            <Info aria-hidden="true" className="size-3" />
-            Conceito
-          </span>
+          {/* Selo de conceito — só nas peças sem cliente por trás.
+              Os produtos NFC são reais e não levam selo. */}
+          {project.concept && (
+            <span
+              className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5
+                         rounded-full border border-amber-300/25 bg-amber-200/10
+                         px-2.5 py-1 text-[0.625rem] font-semibold uppercase
+                         tracking-[0.14em] text-amber-200/90 backdrop-blur-md"
+            >
+              <Info aria-hidden="true" className="size-3" />
+              Conceito
+            </span>
+          )}
 
           <span
             aria-hidden="true"
@@ -138,10 +154,11 @@ export function Projects() {
                 className="mt-0.5 size-4 shrink-0 text-amber-200/80"
               />
               <span>
-                As peças abaixo são{' '}
-                <strong className="font-semibold">conceitos demonstrativos</strong>{' '}
-                criados pela NEW WRLD para apresentar linguagem visual e escopo de
-                trabalho. Não representam clientes ou projetos entregues.
+                As peças de <strong className="font-semibold">tecnologia NFC</strong>{' '}
+                são produtos reais da NEW WRLD. As demais estão marcadas como{' '}
+                <strong className="font-semibold">conceito</strong>: demonstram
+                linguagem visual e escopo de trabalho, e não representam clientes
+                ou projetos entregues.
               </span>
             </p>
           </Reveal>
