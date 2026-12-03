@@ -1,9 +1,8 @@
-import { Globe, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
 import { LinkButton } from '@/components/ui/Button';
-import { contact, whatsappLink } from '@/config/site';
+import { whatsappLink } from '@/config/site';
 import { ContactForm } from './ContactForm';
 import ambience from '@/assets/images/hero-lampada-holografica.webp';
 
@@ -20,60 +19,19 @@ import ambience from '@/assets/images/hero-lampada-holografica.webp';
  * representam uma sede física da empresa.
  */
 
-type Channel = {
-  icon: typeof Mail;
-  label: string;
-  value: string;
-  href: string | null;
-};
+/**
+ * Nota sobre os canais de contato
+ * ────────────────────────────────
+ * Esta seção já teve uma lista de canais (WhatsApp, e-mail,
+ * presencial, remoto) abaixo do botão. Ela saiu a pedido: repetia
+ * o que o rodapé já diz e competia com o formulário, que é a ação
+ * que a seção existe para provocar. Os dados seguem em
+ * `contact` (src/config/site.ts), exibidos no rodapé e usados no
+ * JSON-LD do index.html — nada se perdeu com a remoção.
+ */
 
 export function Contact() {
   const wa = whatsappLink();
-
-  const channels: Channel[] = [
-    contact.whatsapp && wa
-      ? {
-          icon: MessageCircle,
-          label: 'WhatsApp',
-          value: contact.phone || contact.whatsapp,
-          href: wa,
-        }
-      : null,
-    contact.email
-      ? {
-          icon: Mail,
-          label: 'E-mail',
-          value: contact.email,
-          href: `mailto:${contact.email}`,
-        }
-      : null,
-    contact.phone && !contact.whatsapp
-      ? {
-          icon: Phone,
-          label: 'Telefone',
-          value: contact.phone,
-          href: `tel:${contact.phone.replace(/\D/g, '')}`,
-        }
-      : null,
-    /* Presencial e remoto são dois itens, não uma frase só: juntos
-       o texto ficava longo demais para o item e não dava para ler. */
-    contact.locationOnsite
-      ? {
-          icon: MapPin,
-          label: 'Presencial',
-          value: contact.locationOnsite,
-          href: null,
-        }
-      : null,
-    contact.locationRemote
-      ? {
-          icon: Globe,
-          label: 'Remoto',
-          value: contact.locationRemote,
-          href: null,
-        }
-      : null,
-  ].filter((channel): channel is Channel => channel !== null);
 
   /* Esta seção não passa pelo componente <Section> — tem fundo
      ambiental próprio —, então recebe `data-surface` direto. O efeito
@@ -160,68 +118,6 @@ export function Contact() {
               </Reveal>
             )}
 
-            {/* ─── Canais ───────────────────────────────────────── */}
-            {channels.length > 0 && (
-              <Reveal delay={0.26}>
-                <ul
-                  className="mt-10 space-y-px overflow-hidden rounded-2xl
-                               border border-white/8 bg-white/6"
-                >
-                  {channels.map((channel) => {
-                    const Row = (
-                      <>
-                        <span
-                          className="grid size-9 shrink-0 place-items-center rounded-xl
-                                     border border-white/10 bg-white/[0.04]
-                                     transition-[border-color,box-shadow] duration-400
-                                     group-hover:border-electric/45
-                                     group-hover:shadow-[0_0_20px_-6px_rgba(37,99,235,0.8)]"
-                        >
-                          <channel.icon
-                            aria-hidden="true"
-                            strokeWidth={1.5}
-                            className="size-4 text-electric-300"
-                          />
-                        </span>
-                        <span className="min-w-0">
-                          <span
-                            className="block text-[0.6875rem] font-medium uppercase
-                                           tracking-[0.16em] text-slate-500"
-                          >
-                            {channel.label}
-                          </span>
-                          <span className="mt-1 block truncate text-[0.9375rem] text-soft">
-                            {channel.value}
-                          </span>
-                        </span>
-                      </>
-                    );
-
-                    return (
-                      <li key={channel.label}>
-                        {channel.href ? (
-                          <a
-                            href={channel.href}
-                            {...(channel.href.startsWith('http')
-                              ? { target: '_blank', rel: 'noopener noreferrer' }
-                              : null)}
-                            className="group flex items-center gap-4 bg-void/88 px-5 py-4
-                                       transition-colors duration-400
-                                       hover:bg-surface-2/80"
-                          >
-                            {Row}
-                          </a>
-                        ) : (
-                          <div className="group flex items-center gap-4 bg-void/88 px-5 py-4">
-                            {Row}
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </Reveal>
-            )}
           </div>
 
           {/* ─── Formulário ─────────────────────────────────────── */}
