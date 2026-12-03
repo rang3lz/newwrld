@@ -224,7 +224,7 @@ export function Preview() {
     layoutOptions.find((option) => option.id === layout) ?? layoutOptions[0];
 
   return (
-    <Section id="previa" ariaLabel="Prévia instantânea do seu site">
+    <Section id="previa" ariaLabel="Prévia instantânea do seu site" surface="light">
       <Container>
         <header className="max-w-3xl">
           <Reveal>
@@ -423,8 +423,13 @@ export function Preview() {
           <Reveal className="lg:col-span-8" delay={0.1}>
             <div className="flex min-h-[27rem] flex-col justify-center lg:min-h-[32rem]">
               {/* A maquete é decorativa: quem usa leitor de tela recebe
-                  o resumo em texto logo abaixo, não a árvore inteira. */}
-              <div aria-hidden="true">
+                  o resumo em texto logo abaixo, não a árvore inteira.
+
+                  `data-surface="dark"` isola o quadro do fundo claro
+                  da seção: ele desenha a página de OUTRA marca, com a
+                  paleta que o visitante escolheu nos controles, e não
+                  pode herdar as cores da NEW WRLD. */}
+              <div aria-hidden="true" data-surface="dark">
                 {reduced ? (
                   <PreviewFrame
                     brand={brand}

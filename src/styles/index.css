@@ -92,6 +92,42 @@
   :root {
     color-scheme: dark;
     --header-h: 4.5rem;
+
+    /* ── Tokens de superfície ──────────────────────────────────────
+       O site alterna seções de fundo escuro e claro (ver a seção
+       SUPERFÍCIES no fim deste arquivo). Os valores abaixo são o
+       tema ESCURO, que vale para a página toda por padrão.
+
+       Os utilitários de marca consomem estas variáveis em vez de
+       cores literais, para que um bloco de escopo possa reescrevê-los
+       sem tocar em componente nenhum. */
+
+    /* Fundo da página — permanece escuro mesmo dentro de uma seção
+       clara, porque é ele que pinta as emendas entre os dois fundos.
+       Diferente de `--color-void`, que o escopo claro reescreve. */
+    --page-bg: #05070a;
+
+    /* Fundo da seção: no escuro, o próprio fundo da página. */
+    --surface-bg: var(--page-bg);
+
+    /* Vidro dos cards e do header rolado. */
+    --glass-bg: color-mix(in oklab, #0d131a 72%, transparent);
+    --glass-border: color-mix(in oklab, #ffffff 7%, transparent);
+
+    /* Brilho radial que segue o cursor. */
+    --spotlight-tint: color-mix(in oklab, #2563eb 16%, transparent);
+
+    /* Linhas da grade técnica de fundo. */
+    --grid-line: color-mix(in oklab, #ffffff 3.5%, transparent);
+
+    /* Paradas do gradiente dos títulos em destaque. */
+    --title-gradient-1: #e8f0ff;
+    --title-gradient-2: #7da8ff;
+    --title-gradient-3: #2563eb;
+    --title-gradient-4: #0b3d91;
+
+    /* Sombra dos painéis grandes (o card do formulário). */
+    --panel-shadow: 0 40px 120px -40px rgba(0, 0, 0, 1);
     /* Preenchido por JS a cada frame: posição do cursor dentro do card
        em hover, usada pelo brilho que acompanha o mouse. */
     --mx: 50%;
@@ -197,10 +233,10 @@
 @utility text-gradient {
   background-image: linear-gradient(
     100deg,
-    #e8f0ff 0%,
-    #7da8ff 28%,
-    #2563eb 58%,
-    #0b3d91 100%
+    var(--title-gradient-1) 0%,
+    var(--title-gradient-2) 28%,
+    var(--title-gradient-3) 58%,
+    var(--title-gradient-4) 100%
   );
   background-clip: text;
   -webkit-background-clip: text;
@@ -223,12 +259,19 @@
   padding-bottom: 0.06em;
 }
 
-/** Vidro escuro — base de todos os cards e do header rolado. */
+/** Vidro — base de todos os cards e do header rolado. Escuro por
+    padrão; dentro de uma seção clara as duas variáveis invertem. */
 @utility glass {
-  background-color: color-mix(in oklab, #0d131a 72%, transparent);
+  background-color: var(--glass-bg);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid color-mix(in oklab, #ffffff 7%, transparent);
+  border: 1px solid var(--glass-border);
+}
+
+/** Sombra dos painéis grandes. Variável porque a sombra preta densa
+    do tema escuro vira uma mancha suja sobre fundo claro. */
+@utility shadow-panel {
+  box-shadow: var(--panel-shadow);
 }
 
 /** Filete luminoso: divisor de 1px que acende no centro. */
@@ -284,16 +327,8 @@
 /** Textura de grade técnica — dá escala ao fundo preto. */
 @utility grid-texture {
   background-image:
-    linear-gradient(
-      to right,
-      color-mix(in oklab, #ffffff 3.5%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, #ffffff 3.5%, transparent) 1px,
-      transparent 1px
-    );
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
@@ -301,7 +336,7 @@
 @utility spotlight {
   background: radial-gradient(
     380px circle at var(--mx) var(--my),
-    color-mix(in oklab, #2563eb 16%, transparent),
+    var(--spotlight-tint),
     transparent 72%
   );
 }
@@ -450,6 +485,236 @@
   }
   .animate-line-travel {
     animation: line-travel 4.5s var(--ease-in-out-quart) infinite;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SUPERFÍCIES — ALTERNÂNCIA DE FUNDO CLARO E ESCURO
+   ═══════════════════════════════════════════════════════════════════
+
+   O site alterna seções escuras e claras para dar contraste à
+   leitura. A alternância é PARTE DO DESIGN, não um seletor de tema:
+   cada seção nasce com o fundo que lhe cabe e não há como trocá-lo.
+
+   COMO FUNCIONA
+   ─────────────
+   Marca-se a seção com `data-surface="light"` (a prop `surface` do
+   componente <Section>) e só isso. Nenhum componente recebeu variante
+   nova: `GlowCard`, `Button` e `Eyebrow` continuam com as mesmas
+   classes nos dois fundos.
+
+   Funciona porque o Tailwind v4 compila TODA cor de tema para
+   `var(--color-*)`, inclusive quando há opacidade — `bg-white/6` sai
+   como `color-mix(in oklab, var(--color-white) 6%, transparent)`. Ao
+   reescrever as variáveis aqui, as classes se adaptam sozinhas,
+   estados de `hover` e `focus` incluídos, e a HIERARQUIA de
+   intensidade se preserva: uma borda a 8% continua mais discreta que
+   uma a 18%, só que em grafite em vez de branco.
+
+   O QUE NÃO SE INVERTE
+   ────────────────────
+   Blocos marcados com `data-surface="dark"` restauram o tema escuro
+   para si e seus filhos — é como a arte da chama, as capas dos
+   projetos e a maquete da prévia continuam escuras dentro de uma
+   seção clara. Custom properties herdam, então basta o atributo.
+
+   O azul elétrico (`--color-electric`) NÃO muda: é a cor da marca e
+   precisa ser a mesma nos dois fundos. Só as derivadas claras
+   (electric-200/300/400), que sumiriam sobre branco, escurecem.
+   ═══════════════════════════════════════════════════════════════════ */
+
+[data-surface='light'] {
+  color-scheme: light;
+
+  /* A cor de texto é declarada, e não só herdada: `color` passa aos
+     filhos como valor JÁ RESOLVIDO, então um elemento sem classe de
+     cor própria — o <h2> do "Sobre nós", um <strong> — herdaria o
+     branco computado no <body> e sumiria no fundo claro. */
+  color: var(--color-soft);
+
+  /* ── Texto ────────────────────────────────────────────────────
+     A escala slate inverte de sentido: no escuro, 100 é o mais
+     claro e 600 o mais apagado; no claro, 100 é o mais escuro e
+     600 segue sendo o mais apagado. Todos os valores passam
+     4.5:1 sobre #f8fafc, inclusive o 600, que é usado em
+     placeholder e em texto de apoio. */
+  --color-soft: #0b0f14; /* grafite — títulos           */
+  --color-white: #0b0f14; /* idem, e as películas de card */
+  --color-slate-100: #0b0f14;
+  --color-slate-200: #1a2432;
+  --color-slate-300: #27364a;
+  --color-slate-400: #44556b; /* corpo de texto              */
+  --color-slate-500: #55657a;
+  --color-slate-600: #64748b; /* apoio, contadores, dicas    */
+
+  /* ── Azul de destaque ─────────────────────────────────────────
+     As derivadas claras existem para brilhar no escuro; sobre
+     branco elas desaparecem, então assumem o tom médio da escala. */
+  --color-electric-200: #1d4ed8;
+  --color-electric-300: #2563eb;
+  --color-electric-400: #1d4ed8;
+
+  /* ── Superfícies ──────────────────────────────────────────────
+     `void` é o fundo dos cards translúcidos. Virando branco, cada
+     card passa a flutuar CLARO sobre o cinza da seção — o mesmo
+     desenho de antes, com a profundidade invertida. */
+  --color-void: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #ffffff;
+  --color-surface-3: #eef2f7;
+  --color-hairline: #dce4ee; /* usado pelo `*` da camada base */
+
+  /* ── Avisos e erros ───────────────────────────────────────────
+     Âmbar e rosa claros sobre branco são ilegíveis. Os tons aqui
+     são escuros o bastante para o texto passar mesmo quando a
+     classe aplica opacidade (o aviso de conceito usa /70). */
+  --color-amber-100: #40210c;
+  --color-amber-200: #854d0e;
+  --color-amber-300: #b45309;
+  --color-rose-100: #9f1239;
+  --color-rose-300: #be123c;
+  --color-rose-400: #e11d48;
+
+  /* Só aparece no `<code>` dos avisos de desenvolvimento. */
+  --color-black: #475569;
+
+  /* ── Utilitários de marca ─────────────────────────────────────── */
+  --surface-bg: #f8fafc;
+  --glass-bg: color-mix(in oklab, #ffffff 78%, transparent);
+  --glass-border: color-mix(in oklab, #0b0f14 12%, transparent);
+  /* Mais discreto que no escuro: sobre branco, 16% de azul vira
+     uma mancha chapada em vez de um brilho. */
+  --spotlight-tint: color-mix(in oklab, #2563eb 9%, transparent);
+  --grid-line: color-mix(in oklab, #0b0f14 5%, transparent);
+  /* O gradiente dos títulos começava em quase-branco, invisível
+     aqui. Passa a abrir no azul elétrico e fechar no profundo. */
+  --title-gradient-1: #2563eb;
+  --title-gradient-2: #1d4ed8;
+  --title-gradient-3: #1740ad;
+  --title-gradient-4: #0b3d91;
+  /* Sombra difusa e fria, em vez da mancha preta do tema escuro. */
+  --panel-shadow: 0 32px 80px -40px rgba(11, 15, 20, 0.28);
+}
+
+/* Restaura o tema escuro para um bloco dentro de uma seção clara.
+   Os valores repetem os de `@theme`, porque é só daqui que eles
+   voltam a valer. */
+[data-surface='dark'] {
+  color-scheme: dark;
+
+  /* Mesmo motivo do bloco claro, no sentido inverso: sem isto, um
+     bloco escuro dentro de uma seção clara herdaria o grafite. */
+  color: var(--color-soft);
+
+  /* Estes são os valores EXATOS da paleta do Tailwind v4 — copiados
+     da folha compilada, não de memória. O Tailwind declara cada cor
+     em três camadas (hex, display-p3, lab) e aqui só cabe uma; a
+     escolhida é o hex, que é o próprio fallback dele. Conferir com
+     `--color-<nome>` na folha gerada antes de mudar qualquer linha:
+     um valor "parecido" altera o tom das seções escuras. */
+  --color-soft: #f8fafc;
+  --color-white: #ffffff;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cad5e2;
+  --color-slate-400: #90a1b9;
+  --color-slate-500: #62748e;
+  --color-slate-600: #45556c;
+
+  --color-electric-200: #b4ccff;
+  --color-electric-300: #7da8ff;
+  --color-electric-400: #4f85f5;
+
+  --color-void: #05070a;
+  --color-surface: #0b0f14;
+  --color-surface-2: #10161d;
+  --color-surface-3: #161e27;
+  --color-hairline: #1d2733;
+
+  --color-amber-100: #fef3c6;
+  --color-amber-200: #fee685;
+  --color-amber-300: #ffd236;
+  --color-rose-100: #ffe4e6;
+  --color-rose-300: #ffa2ae;
+  --color-rose-400: #ff667f;
+
+  --color-black: #000000;
+
+  --surface-bg: var(--page-bg);
+  --glass-bg: color-mix(in oklab, #0d131a 72%, transparent);
+  --glass-border: color-mix(in oklab, #ffffff 7%, transparent);
+  --spotlight-tint: color-mix(in oklab, #2563eb 16%, transparent);
+  --grid-line: color-mix(in oklab, #ffffff 3.5%, transparent);
+  --title-gradient-1: #e8f0ff;
+  --title-gradient-2: #7da8ff;
+  --title-gradient-3: #2563eb;
+  --title-gradient-4: #0b3d91;
+  --panel-shadow: 0 40px 120px -40px rgba(0, 0, 0, 1);
+}
+
+/* ── Fundo da seção e as emendas entre os dois tons ──────────────
+   A transição não é um elemento sobreposto: é o PRÓPRIO fundo da
+   seção, um gradiente que sai do tom da página e chega ao claro
+   dentro do respiro de `py-section` — ou seja, termina exatamente
+   onde o conteúdo começa, sem nunca passar por trás do texto.
+
+   As duas variáveis de emenda existem porque há seções claras
+   vizinhas (Prévia e Contato): entre elas a emenda é a própria cor
+   clara, senão apareceria uma faixa escura no meio do bloco. */
+section[data-surface='light'] {
+  --seam-top: var(--page-bg);
+  --seam-bottom: var(--page-bg);
+
+  background-color: var(--surface-bg);
+  background-image: linear-gradient(
+    to bottom,
+    var(--seam-top) 0,
+    var(--surface-bg) var(--spacing-section),
+    var(--surface-bg) calc(100% - var(--spacing-section)),
+    var(--seam-bottom) 100%
+  );
+}
+
+/* Clara precedida de clara: topo sem degradê. */
+section[data-surface='light'] + section[data-surface='light'] {
+  --seam-top: var(--surface-bg);
+}
+
+/* Clara seguida de clara: base sem degradê. */
+section[data-surface='light']:has(+ section[data-surface='light']) {
+  --seam-bottom: var(--surface-bg);
+}
+
+/* ── Ajustes que as variáveis não alcançam ───────────────────────
+   Casos em que a opacidade está fixa na classe e inverter a cor não
+   basta, porque o sentido do efeito se perde. */
+@layer utilities {
+  /* O realce de hover precisa ser MAIS claro que o card, e 80% de
+     branco sobre o cinza da lista resultaria mais escuro que o 92%
+     do estado normal — o hover pareceria apagar a linha. */
+  [data-surface='light'] .hover\:bg-surface-2\/80:hover {
+    background-color: #ffffff;
+  }
+
+  /* O menu nativo do <select> é pintado pelo sistema, com uma cor
+     literal que não participa da cascata acima. */
+  [data-surface='light'] select option {
+    background-color: #ffffff;
+    color: var(--color-soft);
+  }
+
+  /* O preenchimento automático do Chrome tem a mesma teimosia. */
+  [data-surface='light'] :is(input, textarea, select):-webkit-autofill {
+    -webkit-text-fill-color: var(--color-soft);
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    caret-color: var(--color-soft);
+  }
+
+  /* Botão primário: o fundo é azul sólido nos dois temas, então o
+     rótulo continua branco. Sem isto ele herdaria o grafite que
+     `--color-white` assume na seção clara e sumiria no azul. */
+  [data-surface='light'] .bg-electric {
+    --color-white: #ffffff;
   }
 }
 

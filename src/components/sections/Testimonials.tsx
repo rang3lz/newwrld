@@ -151,7 +151,7 @@ export function Testimonials() {
   const published = features.testimonialsPublished && testimonials.length > 0;
 
   return (
-    <Section id="depoimentos" ariaLabel="Depoimentos de clientes">
+    <Section id="depoimentos" ariaLabel="Depoimentos de clientes" surface="light">
       <Container>
         <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">

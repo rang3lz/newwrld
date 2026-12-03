@@ -60,8 +60,15 @@ function ProjectCard({
                    hover:-translate-y-1.5 hover:border-electric/40
                    hover:shadow-[0_26px_70px_-30px_rgba(37,99,235,0.6)]"
       >
-        {/* ── Capa ─────────────────────────────────────────────── */}
-        <div className="relative aspect-16/11 overflow-hidden border-b border-white/6">
+        {/* ── Capa ─────────────────────────────────────────────────
+            Permanece em tema escuro dentro da seção clara: as fotos
+            dos projetos são peças escuras e as maquetes do
+            `ProjectMockup` desenham interfaces próprias, que não
+            devem seguir o fundo da página. */}
+        <div
+          data-surface="dark"
+          className="relative aspect-16/11 overflow-hidden border-b border-white/6"
+        >
           {project.image ? (
             <img
               src={project.image}
@@ -196,7 +203,7 @@ export function Projects() {
   }
 
   return (
-    <Section id="projetos" ariaLabel="Projetos e portfólio">
+    <Section id="projetos" ariaLabel="Projetos e portfólio" surface="light">
       <Container>
         <header className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">

@@ -75,21 +75,29 @@ export function Contact() {
       : null,
   ].filter((channel): channel is Channel => channel !== null);
 
+  /* Esta seção não passa pelo componente <Section> — tem fundo
+     ambiental próprio —, então recebe `data-surface` direto. O efeito
+     é o mesmo: ver o escopo `[data-surface]` em styles/index.css. */
   return (
     <section
       id="contato"
       aria-label="Fale com a NEW WRLD"
+      data-surface="light"
       className="relative isolate scroll-mt-28 overflow-hidden py-section"
     >
       {/* ── Fundo ambiental ──────────────────────────────────────── */}
       <div aria-hidden="true" className="absolute inset-0 -z-20">
+        {/* A imagem é a mesma de antes, e continua escura. O que muda
+            é a dose: a 45% ela dominava um fundo escuro sem problema,
+            mas sobre o branco suave viraria uma mancha cinza no meio
+            da seção. A 14% ela lê como textura de ambiente. */}
         <img
           src={ambience}
           alt=""
           loading="lazy"
           decoding="async"
           className="size-full scale-x-[-1] object-cover object-[30%_center]
-                     opacity-45 blur-[2px]"
+                     opacity-[0.14] blur-[2px]"
         />
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-void/82" />
@@ -104,6 +112,22 @@ export function Contact() {
                    bg-[radial-gradient(60%_50%_at_20%_30%,rgba(29,78,216,0.2),transparent_68%)]"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 noise" />
+
+      {/* ── Emenda com o rodapé ───────────────────────────────────
+          As outras seções claras costuram as bordas pelo próprio
+          `background-image` (ver `[data-surface]` em index.css), mas
+          aqui os véus acima cobrem a seção inteira com `inset-0` e
+          apagariam essa costura — a passagem para o rodapé escuro
+          viraria um corte seco. Este degradê refaz a emenda ACIMA
+          dos véus (-z-5 contra o -z-10 deles) e abaixo do conteúdo.
+          A cor de chegada é a mesma variável que o CSS usa, então
+          ele acompanha se a vizinhança mudar. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5]
+                   h-section bg-linear-to-b from-transparent
+                   to-[var(--seam-bottom)]"
+      />
 
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
@@ -203,11 +227,14 @@ export function Contact() {
           {/* ─── Formulário ─────────────────────────────────────── */}
           <div className="lg:col-span-7">
             <Reveal from="right" distance={28} delay={0.1}>
+              {/* `shadow-panel` em vez da sombra literal: era um preto
+                  opaco, desenhado para afundar o card no escuro, e
+                  sobre fundo claro viraria uma borra cinza. O
+                  utilitário troca de valor junto com a superfície. */}
               <div
                 className="relative overflow-hidden rounded-[1.5rem]
                            border border-white/10 bg-void/72 p-6
-                           backdrop-blur-2xl sm:p-9
-                           shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]"
+                           backdrop-blur-2xl sm:p-9 shadow-panel"
               >
                 <span
                   aria-hidden="true"

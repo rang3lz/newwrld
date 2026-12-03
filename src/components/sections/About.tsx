@@ -43,7 +43,7 @@ export function About() {
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
-    <Section id="sobre" ariaLabel="Sobre a NEW WRLD" divider={false}>
+    <Section id="sobre" ariaLabel="Sobre a NEW WRLD" divider={false} surface="light">
       <Container>
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
           {/* ─── Texto ──────────────────────────────────────────── */}
@@ -119,7 +119,12 @@ export function About() {
             className="relative lg:col-span-5 lg:sticky lg:top-28"
           >
             <Reveal from="right" distance={34} delay={0.1}>
+              {/* A moldura segue ESCURA mesmo com a seção clara: a
+                  chama é feita de luz e só existe contra o escuro.
+                  `data-surface="dark"` devolve o tema escuro a ela e
+                  a tudo que está dentro, inclusive a legenda. */}
               <figure
+                data-surface="dark"
                 className="relative overflow-hidden rounded-[1.75rem]
                            border border-white/8 bg-void"
               >
