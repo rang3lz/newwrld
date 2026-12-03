@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Só a home entra aqui.
+
+  As páginas legais (/politica-de-privacidade e /termos-de-uso) são
+  marcadas com `noindex` pelo useDocumentHead e bloqueadas no
+  robots.txt — listá-las no sitemap seria pedir indexação do que já
+  foi proibido, e o Search Console acusa a contradição.
+
+  Ao trocar de domínio, atualize a URL abaixo junto com `site.url`
+  em src/config/site.ts e a linha `Sitemap:` de public/robots.txt.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://newwrld-sigma.vercel.app/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

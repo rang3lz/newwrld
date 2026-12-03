@@ -34,3 +34,7 @@ Thumbs.db
 # Ferramentas
 .claude/
 .vercel/
+
+# Segredos locais. O `vercel link` grava um VERCEL_OIDC_TOKEN em
+# .env.local — nada disso pode entrar no repositório.
+.env*

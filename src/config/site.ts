@@ -69,9 +69,16 @@ export const site: Site = {
   /**
    * URL final de publicação (sem barra no fim).
    * Usada em canonical, Open Graph, sitemap e JSON-LD.
-   * Ex.: 'https://newwrld.com.br'
+   *
+   * Hoje aponta para o domínio do Vercel. `newwrld.vercel.app` já
+   * pertence a outra conta, então o projeto recebeu o sufixo que o
+   * Vercel gera sozinho. Ao registrar um domínio próprio, troque
+   * AQUI e nos quatro lugares que repetem a URL por serem estáticos:
+   * `og:image` e `twitter:image` em index.html, o bloco JSON-LD no
+   * mesmo arquivo, e `public/sitemap.xml` + a linha `Sitemap:` de
+   * `public/robots.txt`.
    */
-  url: '',
+  url: 'https://newwrld-sigma.vercel.app',
 
   /** Idioma e região ---------------------------------------------- */
   locale: 'pt_BR',
