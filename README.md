@@ -285,12 +285,32 @@ npm run images
 | ----------------------------------- | --------------------------------- | --------------------- |
 | Render do escritório com a lâmpada  | `hero-lampada-holografica.webp`   | Hero e fundo do contato |
 | Smartphone + leitor NFC             | `nfc-aproximacao.webp`            | — (ilustrava a seção NFC, removida) |
-| Lâmpada vertical com chama          | `lampada-chama-vertical.webp`     | Seção Sobre nós       |
+| Lâmpada vertical com chama          | `lampada-chama-vertical.webp`     | Seção Sobre nós, só para quem pediu menos movimento |
 | Lockup NEW WRLD                     | `logo-lockup.webp`                | Cabeçalho e rodapé    |
 | Símbolo isolado da lâmpada          | `simbolo-lampada.webp`            | Favicon, preloader, detalhes |
 | 5 artes de produto NFC (`nfc-*`)    | `nfc-art-*` e `nfc-cover-*`       | Capas do portfólio (só as `nfc-cover-*`; as `nfc-art-*` ficaram sem uso com a saída da seção NFC) |
 | 5 artes de conceito (`conceito-*`)  | `conceito-cover-*`                | Capas do portfólio    |
 | —                                   | `public/og-image.jpg`             | Compartilhamento em redes |
+
+### Vídeo — a chama do "Sobre nós"
+
+`src/assets/video/sobre-lampada-chama.mp4` (720×1280, 7,9 s, **2,1 MB**) é o
+único vídeo do site e o maior arquivo do projeto — para comparar, todo o
+JavaScript dá 106 kB comprimido. Ele toca em loop, sem som e sem controles,
+no lugar onde antes ficava a foto parada.
+
+Não entra no pipeline de `npm run images`: não é imagem, e não há ferramenta de
+vídeo instalada aqui. Foi copiado à mão para `src/assets/video/`, de onde o
+Vite o versiona como qualquer outro asset.
+
+- **Custo.** Só é baixado por quem rola até a seção: navegador nenhum inicia um
+  vídeo em autoplay fora da tela, e `preload="metadata"` segura o resto.
+- **Para encolher** (recomendado, se houver `ffmpeg` disponível): reencodar em
+  WebM/VP9 ou AV1 costuma levar esse arquivo para perto de 400 kB, com uma
+  fonte `<source>` por formato e o MP4 como último recurso.
+- **Movimento reduzido.** Quem tem `prefers-reduced-motion` ativo recebe a arte
+  parada (`lampada-chama-vertical.webp`), não o vídeo pausado — um vídeo com
+  autoplay desligado deixaria a moldura preta em alguns navegadores.
 
 ### As capas do portfólio são compostas, não recortadas
 
@@ -316,8 +336,9 @@ trocar a imagem do hero, revise ou remova esse passo.
 
 **2. Duas imagens previstas no briefing não existiam no pacote:**
 
-- a foto de um profissional interagindo com holografia (seção Sobre nós) —
-  usamos no lugar o recorte vertical da lâmpada;
+- a foto de um profissional interagindo com holografia (seção Sobre nós) — no
+  lugar dela entrou o vídeo da lâmpada em chamas (ver "Vídeo" acima), com o
+  recorte vertical da lâmpada como alternativa parada;
 - a render da sala de reuniões futurista (fundo do contato) — usamos a cena do
   hero espelhada, recortada e muito escurecida.
 
@@ -416,6 +437,20 @@ em [`src/data/previewTemplates.ts`](src/data/previewTemplates.ts): seis segmento
 navegador do visitante — nada é enviado para fora e nada é salvo. O aviso no fim
 da seção promete exatamente isso ao visitante; **se um dia a prévia passar a
 chamar um serviço externo, esse texto precisa mudar junto.**
+
+**Entrada pelo portfólio.** Os cards de `#projetos` cujo formato existe aqui
+(`preview` preenchido em [`src/data/projects.ts`](src/data/projects.ts)) ganham
+o botão "Ver com meu nome": ele rola até o estúdio da prévia já montado naquele
+formato, e sugere o segmento quando a peça implica um ramo óbvio
+(`previewSegment`). O recado trafega por um evento —
+[`src/lib/previewRequest.ts`](src/lib/previewRequest.ts) — porque as duas seções
+são irmãs, e subir o estado até `Home` faria a página inteira remontar a cada
+tecla digitada no nome do negócio.
+
+Quatro peças ficaram **sem** o botão de propósito: identidade visual,
+reposicionamento e as peças físicas de NFC. A prévia monta páginas, não objetos
+nem marcas — apontá-las para um formato qualquer prometeria uma coisa e
+entregaria outra.
 
 Três regras ao mexer:
 

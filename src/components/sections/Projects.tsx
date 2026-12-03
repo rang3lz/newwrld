@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Info, Maximize2 } from 'lucide-react';
+import { Info, Maximize2, Wand2 } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -10,6 +10,11 @@ import { EASE } from '@/lib/motion';
 import { cn, scrollToId } from '@/lib/utils';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useSpotlight } from '@/hooks/useSpotlight';
+import {
+  PREVIEW_STUDIO_ID,
+  requestPreviewLayout,
+  type PreviewRequest,
+} from '@/lib/previewRequest';
 import {
   projectFilters,
   projects,
@@ -22,11 +27,20 @@ import { ProjectDialog } from './ProjectDialog';
 function ProjectCard({
   project,
   onOpen,
+  onPreview,
 }: {
   project: Project;
   onOpen: (p: Project) => void;
+  onPreview: (request: PreviewRequest) => void;
 }) {
   const { ref, onPointerMove } = useSpotlight<HTMLElement>();
+
+  /* Numa constante local, e não lido direto de `project` lá embaixo:
+     o TypeScript descarta o estreitamento de tipo de uma propriedade
+     ao atravessar um callback, então `project.preview` voltaria a ser
+     `LayoutId | undefined` dentro do onClick, mesmo guardado pelo
+     `&&`. A constante mantém o tipo já estreitado. */
+  const previewLayout = project.preview;
 
   return (
     <motion.li
@@ -96,20 +110,59 @@ function ProjectCard({
             {project.summary}
           </p>
 
-          <button
-            type="button"
-            onClick={() => onOpen(project)}
-            className="mt-auto inline-flex w-fit items-center gap-2 pt-6
-                       text-sm font-medium text-slate-400 transition-colors
-                       duration-300 hover:text-electric-200"
-          >
-            Ver detalhes
-            <Maximize2
-              aria-hidden="true"
-              className="size-3.5 transition-transform duration-300
-                         group-hover:scale-110"
-            />
-          </button>
+          {/* ── Ações ──────────────────────────────────────────────
+              "Ver detalhes" explica a peça; "Ver com meu nome" troca
+              o assunto para o visitante. A segunda só existe nas peças
+              que o gerador de prévia sabe montar (campo `preview` em
+              projects.ts) — ver o comentário lá antes de preencher
+              mais alguma.
+
+              Em `flex-wrap` de propósito: nas colunas estreitas do
+              breakpoint `sm` os dois rótulos não cabem lado a lado, e
+              é melhor que o segundo caia para a linha de baixo do que
+              encolher a área de toque. */}
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className="inline-flex items-center gap-2 text-sm font-medium
+                         text-slate-400 transition-colors duration-300
+                         hover:text-electric-200"
+            >
+              Ver detalhes
+              <Maximize2
+                aria-hidden="true"
+                className="size-3.5 transition-transform duration-300
+                           group-hover:scale-110"
+              />
+            </button>
+
+            {previewLayout && (
+              <button
+                type="button"
+                onClick={() =>
+                  onPreview({
+                    layout: previewLayout,
+                    segment: project.previewSegment,
+                  })
+                }
+                /* O rótulo visível abre o nome acessível, como manda o
+                   critério "label in name" da WCAG; o resto só diz de
+                   qual card este botão é, já que a grade repete o
+                   mesmo rótulo em várias peças. */
+                aria-label={`Ver com meu nome — prévia no formato de ${project.name}`}
+                className="inline-flex items-center gap-1.5 rounded-full
+                           border border-electric/35 bg-electric/[0.07]
+                           px-3 py-1.5 text-[0.75rem] font-medium
+                           text-electric-200 transition-colors duration-300
+                           hover:border-electric/70 hover:bg-electric/15
+                           hover:text-white"
+              >
+                <Wand2 aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+                Ver com meu nome
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </motion.li>
@@ -126,6 +179,21 @@ export function Projects() {
       filter === 'Todos' ? projects : projects.filter((p) => p.category === filter),
     [filter],
   );
+
+  /* A ordem importa: o pedido de formato é despachado ANTES da
+     rolagem, para que a prévia já esteja montada no formato certo
+     quando ela entrar na tela. Invertido, o visitante veria o quadro
+     trocar debaixo do nariz no fim da rolagem.
+
+     A mira é o estúdio, e não o topo de #previa — ver a explicação
+     em PREVIEW_STUDIO_ID. O bloco "E o seu, como ficaria?" logo
+     abaixo continua indo ao topo da seção, porque lá o visitante
+     ainda não escolheu nada e o título é o que apresenta a
+     ferramenta. */
+  function openPreview(request: PreviewRequest) {
+    requestPreviewLayout(request);
+    scrollToId(PREVIEW_STUDIO_ID, reduced);
+  }
 
   return (
     <Section id="projetos" ariaLabel="Projetos e portfólio">
@@ -238,6 +306,7 @@ export function Projects() {
                 key={project.id}
                 project={project}
                 onOpen={setSelected}
+                onPreview={openPreview}
               />
             ))}
           </AnimatePresence>

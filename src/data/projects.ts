@@ -8,6 +8,7 @@ import coverCartao from '@/assets/images/nfc-cover-cartao-visita.webp';
 import coverGoogle from '@/assets/images/nfc-cover-placa-google.webp';
 import coverInstagram from '@/assets/images/nfc-cover-placa-instagram.webp';
 import coverSolucoes from '@/assets/images/nfc-cover-solucoes-personalizadas.webp';
+import type { LayoutId, SegmentId } from '@/data/previewTemplates';
 
 export type ProjectCategory =
   'Websites' | 'Branding' | 'E-commerce' | 'Tecnologia NFC';
@@ -36,6 +37,40 @@ export type Project = {
   mockup: 'browser' | 'phone' | 'brand' | 'card';
   /** Matiz do acento, em graus, para variar as capas dentro do azul. */
   hue: number;
+  /**
+   * Formato equivalente no gerador de prévia (#previa). Quando
+   * preenchido, o card ganha o botão "Ver com meu nome", que rola até
+   * a prévia JÁ no formato desta peça — o visitante sai de "olha o que
+   * eles fizeram" para "olha como o meu ficaria" sem sair da página.
+   *
+   * ⚠️  SÓ PREENCHA quando o formato existir de fato em
+   *     `layoutOptions` (previewTemplates.ts) E a prévia realmente
+   *     mostrar esta peça. Não há formato para identidade visual,
+   *     reposicionamento nem para as peças FÍSICAS de NFC (cartão,
+   *     placas, peças sob medida): a prévia monta páginas, não
+   *     objetos. Apontar essas para um formato qualquer prometeria
+   *     uma coisa e entregaria outra — melhor não ter botão.
+   *
+   *     O cardápio digital é a exceção entre as peças NFC: além do
+   *     produto físico, ele É uma página, e a prévia tem esse formato.
+   */
+  preview?: LayoutId;
+  /**
+   * Segmento que o botão da prévia sugere junto com o formato — e só
+   * enquanto o visitante não tiver escolhido o segmento dele.
+   *
+   * Existe por causa de um descompasso visível: um cardápio digital
+   * montado sobre o segmento padrão (varejo) lista "Kit promocional"
+   * e "Comprar agora", que não é cardápio nenhum. O formato sem o
+   * ramo certo entrega o oposto do que o botão prometeu.
+   *
+   * ⚠️  SÓ PREENCHA quando a peça implicar um ramo de forma ÓBVIA.
+   *     Site institucional e landing page servem a qualquer ramo:
+   *     ali, escolher por quem navega seria chute, e trocar o
+   *     conteúdo embaixo do nariz do visitante sem ganho nenhum.
+   *     Deixe vazio e o segmento permanece como está.
+   */
+  previewSegment?: SegmentId;
 };
 
 /**
@@ -67,6 +102,8 @@ export const projects: Project[] = [
     alt: 'Placa NFC da NEW WRLD ao lado de um celular exibindo um cardápio digital com combos, lanches e pizzas.',
     mockup: 'phone',
     hue: 236,
+    preview: 'cardapio',
+    previewSegment: 'restaurante',
   },
   {
     id: 'site-institucional',
@@ -80,6 +117,7 @@ export const projects: Project[] = [
     alt: 'Mockup de um site institucional aberto no navegador, com chamada principal, botões de contato e três destaques de serviço.',
     mockup: 'browser',
     hue: 220,
+    preview: 'site',
   },
   {
     id: 'cartao-nfc',
@@ -132,6 +170,8 @@ export const projects: Project[] = [
     alt: 'Celular exibindo uma loja virtual com vitrine de produtos, filtros por categoria e checkout em três etapas.',
     mockup: 'phone',
     hue: 228,
+    preview: 'loja',
+    previewSegment: 'varejo',
   },
   {
     id: 'placa-instagram',
@@ -158,6 +198,7 @@ export const projects: Project[] = [
     alt: 'Mockup de landing page de campanha, com formulário curto de nome e e-mail e três blocos de benefício.',
     mockup: 'browser',
     hue: 208,
+    preview: 'landing',
   },
   {
     id: 'solucoes-nfc',

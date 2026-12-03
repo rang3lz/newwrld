@@ -8,19 +8,29 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { pillars } from '@/data/content';
 import { site } from '@/config/site';
 import flameImage from '@/assets/images/lampada-chama-vertical.webp';
+import flameVideo from '@/assets/video/sobre-lampada-chama.mp4';
 
 /*
- * NÃO animar a chama com filtro SVG.
+ * A CHAMA É UM VÍDEO EM LOOP — e tem de continuar sendo.
  *
- * Foi tentado: `feTurbulence` + `feDisplacementMap` sobre uma cópia
- * da imagem fazia os pixels da chama ondularem de verdade, e travava
- * a página — 326 ms de tarefas longas a cada 4 s, contra 62 ms sem o
- * filtro, mesmo já restrito a desktop, à seção visível e a 58% da
- * área. O navegador refaz o campo de ruído a cada quadro, na CPU.
+ * Já se tentou animá-la com filtro SVG: `feTurbulence` +
+ * `feDisplacementMap` sobre uma cópia da imagem fazia os pixels
+ * ondularem de verdade, e travava a página — 326 ms de tarefas longas
+ * a cada 4 s, contra 62 ms sem o filtro, mesmo já restrito a desktop,
+ * à seção visível e a 58% da área. O navegador refaz o campo de ruído
+ * a cada quadro, na CPU. O vídeo roda no decodificador, fora da
+ * thread principal, e sai de graça em comparação.
  *
- * Se a chama precisar se mexer um dia, o caminho é um vídeo curto em
- * loop (`<video muted playsinline>` com `poster`), que roda no
- * decodificador de vídeo e não na thread principal.
+ * O ARQUIVO PESA 2,1 MB (720×1280, 7,9 s) — de longe o maior do site,
+ * contra ~106 kB do pacote de scripts. Ele só é baixado por quem rola
+ * até aqui, porque navegador nenhum inicia um vídeo em autoplay fora
+ * da tela, e `preload="metadata"` segura o resto. Ainda assim: se um
+ * dia houver ffmpeg por perto, vale reencodar para WebM/AV1 e cortar
+ * isso para algo perto de 400 kB.
+ *
+ * `flameImage` NÃO é sobra: é o que aparece para quem pediu menos
+ * movimento. Não troque por um `poster` do vídeo sem manter esse
+ * caminho — autoplay desligado deixaria a moldura preta.
  */
 export function About() {
   const reduced = useReducedMotion();
@@ -120,21 +130,51 @@ export function About() {
                              bg-[radial-gradient(60%_45%_at_50%_42%,rgba(37,99,235,0.3),transparent_70%)]
                              mix-blend-screen"
                 />
-                <motion.img
-                  src={flameImage}
-                  alt="Lâmpada incandescente envolvida por uma chama de luz azul, símbolo visual da NEW WRLD."
-                  width={374}
-                  height={941}
-                  loading="lazy"
-                  decoding="async"
-                  style={reduced ? undefined : { y }}
-                  /* A arte original é um recorte muito alto (1:2,5).
-                     Ancorar em 78% da altura mantém a lâmpada no quadro
-                     com a chama subindo — recortar pelo centro deixaria
-                     só a fumaça, sem o símbolo reconhecível. */
-                  className="aspect-[3/4.1] w-full scale-[1.02] object-cover
-                             object-[center_78%]"
-                />
+                {reduced ? (
+                  <img
+                    src={flameImage}
+                    alt="Lâmpada incandescente envolvida por uma chama de luz azul, símbolo visual da NEW WRLD."
+                    width={374}
+                    height={941}
+                    loading="lazy"
+                    decoding="async"
+                    /* A arte parada é um recorte muito alto (1:2,5).
+                       Ancorar em 78% da altura mantém a lâmpada no
+                       quadro com a chama subindo — recortar pelo centro
+                       deixaria só a fumaça, sem o símbolo. */
+                    className="aspect-[3/4.1] w-full scale-[1.02] object-cover
+                               object-[center_78%]"
+                  />
+                ) : (
+                  <motion.video
+                    src={flameVideo}
+                    /* Vídeo decorativo em loop, sem faixa de áudio e sem
+                       controles: para o leitor de tela ele é uma imagem,
+                       com a mesma descrição que a arte parada tinha.
+                       Anunciá-lo como mídia reproduzível ofereceria um
+                       play que não existe. */
+                    role="img"
+                    aria-label="Lâmpada incandescente envolvida por uma chama de luz azul, símbolo visual da NEW WRLD."
+                    width={720}
+                    height={1280}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    /* `metadata`, não `auto`: o navegador busca só o
+                       cabeçalho até decidir tocar, e só decide quando a
+                       seção entra na tela. Quem nunca rola até aqui não
+                       paga os 2,1 MB. */
+                    preload="metadata"
+                    style={{ y }}
+                    /* O vídeo é 9:16, mais estreito que a moldura, então
+                       `object-cover` corta altura. Ancorar em 62% sacrifica
+                       a ponta da fumaça para manter a lâmpada inteira e o
+                       brilho da base, que são o símbolo da marca. */
+                    className="aspect-[3/4.1] w-full scale-[1.02] object-cover
+                               object-[center_62%]"
+                  />
+                )}
 
                 {/* Marca de canto */}
                 <figcaption

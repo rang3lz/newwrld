@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Info, Monitor, Smartphone } from 'lucide-react';
 import { Section } from '@/components/ui/Section';
@@ -9,6 +9,10 @@ import { Button } from '@/components/ui/Button';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { cn, scrollToId } from '@/lib/utils';
 import { EASE } from '@/lib/motion';
+import {
+  onPreviewLayoutRequest,
+  PREVIEW_STUDIO_ID,
+} from '@/lib/previewRequest';
 import {
   BRAND_MAX,
   layoutOptions,
@@ -93,11 +97,22 @@ function Choice({
   onClick,
   children,
   className,
+  flash = false,
 }: {
   active: boolean;
   onClick: () => void;
   children: React.ReactNode;
   className?: string;
+  /**
+   * Realce temporário de quem chegou aqui por um botão do portfólio:
+   * sem ele, a prévia troca de formato longe dos olhos do visitante e
+   * parece que o botão não fez nada.
+   *
+   * É um estado do React, e não uma animação CSS, porque o arquivo de
+   * estilos zera toda animação sob `prefers-reduced-motion` — o
+   * realce ainda precisa APARECER para quem pediu menos movimento.
+   */
+  flash?: boolean;
 }) {
   return (
     <button
@@ -107,9 +122,14 @@ function Choice({
       className={cn(
         'inline-flex items-center gap-2 rounded-full border px-3.5 py-2',
         'text-[0.8125rem] font-medium transition-colors duration-300',
-        active
-          ? 'border-electric/45 bg-electric/15 text-white shadow-[0_0_24px_-8px_rgba(37,99,235,0.8)]'
-          : 'border-white/8 bg-white/[0.025] text-slate-400 hover:text-slate-100',
+        /* Os três estados são exclusivos de propósito: duas classes
+           `shadow-*` na mesma lista brigariam na folha de estilo, e
+           qual venceria não dependeria da ordem escrita aqui. */
+        active && flash
+          ? 'border-electric bg-electric/25 text-white shadow-[0_0_0_4px_rgba(37,99,235,0.26)]'
+          : active
+            ? 'border-electric/45 bg-electric/15 text-white shadow-[0_0_24px_-8px_rgba(37,99,235,0.8)]'
+            : 'border-white/8 bg-white/[0.025] text-slate-400 hover:text-slate-100',
         className,
       )}
     >
@@ -136,9 +156,14 @@ export function Preview() {
   /* Trocar de segmento sugere formato e cor — mas só enquanto o
      visitante não tiver escolhido os seus. Depois disso, a escolha
      dele manda, e o segmento mexe apenas no conteúdo. */
-  const touched = useRef({ layout: false, palette: false, device: false });
+  const touched = useRef({
+    segment: false,
+    layout: false,
+    palette: false,
+    device: false,
+  });
 
-  function chooseSegment(id: SegmentId) {
+  const chooseSegment = useCallback((id: SegmentId) => {
     const next = segmentById(id);
     setSegmentId(id);
     if (!touched.current.palette) setPaletteId(next.defaultPalette);
@@ -146,13 +171,52 @@ export function Preview() {
       setLayout(next.defaultLayout);
       if (!touched.current.device) setDevice(deviceFor(next.defaultLayout));
     }
-  }
+  }, []);
 
-  function chooseLayout(id: LayoutId) {
+  const chooseLayout = useCallback((id: LayoutId) => {
     touched.current.layout = true;
     setLayout(id);
     if (!touched.current.device) setDevice(deviceFor(id));
-  }
+  }, []);
+
+  /* ── Chegada pelo portfólio ───────────────────────────────────────
+     Os cards de #projetos pedem um formato e rolam até aqui (ver
+     src/lib/previewRequest.ts). O pedido conta como escolha do
+     visitante: `chooseLayout` marca `touched.layout`, então trocar de
+     segmento depois já não desfaz o formato que ele pediu. */
+  /* Contador, não booleano: dois pedidos seguidos (o visitante clica
+     num card, volta e clica em outro) precisam reiniciar o realce, e
+     passar `true` de novo a um estado que já é `true` não muda nada
+     no React — o relógio ficaria preso no primeiro pedido. */
+  const [requestCount, setRequestCount] = useState(0);
+
+  useEffect(
+    () =>
+      onPreviewLayoutRequest(({ layout: asked, segment: suggested }) => {
+        /* O segmento vem ANTES do formato: `chooseSegment` também
+           mexeria no formato se achasse que ninguém escolheu um, e
+           `chooseLayout` logo em seguida dá a palavra final ao que o
+           card pediu. Invertida, a ordem desfaria o pedido.
+
+           A sugestão só vale enquanto o visitante não tiver dito de
+           que ramo é o negócio dele. */
+        if (suggested && !touched.current.segment) chooseSegment(suggested);
+        chooseLayout(asked);
+        setRequestCount((n) => n + 1);
+      }),
+    [chooseLayout, chooseSegment],
+  );
+
+  /* O realce se apaga sozinho: passado o tempo de ler, o grupo de
+     formatos volta a ser um controle comum. */
+  const [flash, setFlash] = useState(false);
+
+  useEffect(() => {
+    if (requestCount === 0) return;
+    setFlash(true);
+    const timer = window.setTimeout(() => setFlash(false), 2600);
+    return () => window.clearTimeout(timer);
+  }, [requestCount]);
 
   const seg = segmentById(segmentId);
   const palette = paletteById(paletteId);
@@ -179,7 +243,13 @@ export function Preview() {
           </Reveal>
         </header>
 
-        <div className="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+        <div
+          id={PREVIEW_STUDIO_ID}
+          /* `scroll-mt` cobre o cabeçalho fixo caso alguém chegue aqui
+             por link direto; a rolagem feita por `scrollToId` já
+             desconta essa altura sozinha. */
+          className="mt-14 scroll-mt-28 grid gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-10"
+        >
           {/* ── Controles ──────────────────────────────────────────── */}
           <Reveal className="lg:col-span-4" from="left">
             <div className="flex flex-col gap-7">
@@ -205,9 +275,10 @@ export function Preview() {
                   <select
                     id="previa-segmento"
                     value={segmentId}
-                    onChange={(event) =>
-                      chooseSegment(event.target.value as SegmentId)
-                    }
+                    onChange={(event) => {
+                      touched.current.segment = true;
+                      chooseSegment(event.target.value as SegmentId);
+                    }}
                     className={cn(
                       fieldBase,
                       'h-12 cursor-pointer appearance-none pl-4 pr-10',
@@ -283,6 +354,7 @@ export function Preview() {
                     <Choice
                       key={option.id}
                       active={option.id === layout}
+                      flash={flash}
                       onClick={() => chooseLayout(option.id)}
                     >
                       <option.icon
