@@ -1,0 +1,491 @@
+@import 'tailwindcss';
+
+/* ═══════════════════════════════════════════════════════════════════
+   NEW WRLD — SISTEMA DE DESIGN
+   Tokens de marca expostos como utilitários do Tailwind v4.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Paleta oficial ─────────────────────────────────────────── */
+  --color-electric: #2563eb; /* Azul elétrico   */
+  --color-deep: #0b3d91; /* Azul profundo   */
+  --color-graphite: #0b0f14; /* Grafite         */
+  --color-soft: #f8fafc; /* Branco suave    */
+  --color-neutral-gray: #64748b; /* Cinza neutro    */
+  --color-absolute: #000000; /* Preto absoluto  */
+
+  /* Derivadas — luz e profundidade a partir do azul elétrico */
+  --color-electric-100: #dbe7ff;
+  --color-electric-200: #b4ccff;
+  --color-electric-300: #7da8ff;
+  --color-electric-400: #4f85f5;
+  --color-electric-500: #2563eb;
+  --color-electric-600: #1d4ed8;
+  --color-electric-700: #1740ad;
+  --color-electric-800: #12327f;
+  --color-electric-900: #0b3d91;
+
+  /* Superfícies escuras — do vazio ao vidro */
+  --color-void: #05070a;
+  --color-surface: #0b0f14;
+  --color-surface-2: #10161d;
+  --color-surface-3: #161e27;
+  --color-hairline: #1d2733;
+
+  /* ── Tipografia ─────────────────────────────────────────────── */
+  --font-display:
+    'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ── Escala fluida de títulos ───────────────────────────────── */
+  --text-display: clamp(2.65rem, 1.1rem + 6.4vw, 6.25rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.035em;
+
+  --text-h1: clamp(2.1rem, 1.05rem + 4.1vw, 4.1rem);
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.03em;
+
+  --text-h2: clamp(1.7rem, 1.1rem + 2.3vw, 2.75rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.025em;
+
+  --text-h3: clamp(1.2rem, 1rem + 0.72vw, 1.5rem);
+  --text-h3--line-height: 1.22;
+  --text-h3--letter-spacing: -0.015em;
+
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.26em;
+
+  --text-lead: clamp(1rem, 0.93rem + 0.33vw, 1.1875rem);
+  --text-lead--line-height: 1.68;
+
+  /* ── Ritmo e raios ──────────────────────────────────────────── */
+  /* Cada seção aplica este respiro em cima E embaixo, então o
+     intervalo entre duas seções vale o dobro do valor abaixo. */
+  --spacing-section: clamp(3.75rem, 2rem + 5.2vw, 6.75rem);
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  /* ── Sombras e brilhos ──────────────────────────────────────── */
+  --shadow-glow-sm: 0 0 24px -6px color-mix(in oklab, #2563eb 55%, transparent);
+  --shadow-glow: 0 0 60px -12px color-mix(in oklab, #2563eb 60%, transparent);
+  --shadow-glow-lg: 0 0 120px -20px color-mix(in oklab, #2563eb 65%, transparent);
+  --shadow-lift:
+    0 26px 60px -24px rgba(0, 0, 0, 0.85), 0 2px 10px -4px rgba(0, 0, 0, 0.6);
+
+  /* ── Curvas de animação ─────────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* ── Breakpoint extra para telas largas ─────────────────────── */
+  --breakpoint-3xl: 112rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BASE
+   ═══════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --header-h: 4.5rem;
+    /* Preenchido por JS a cada frame: posição do cursor dentro do card
+       em hover, usada pelo brilho que acompanha o mouse. */
+    --mx: 50%;
+    --my: 50%;
+  }
+
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-soft);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* Trava a rolagem sem provocar salto de layout (menu / preloader). */
+  body[data-locked='true'] {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-electric) 40%, transparent);
+    color: #fff;
+  }
+
+  /* Foco visível e on-brand, sem o anel padrão do navegador. */
+  :focus-visible {
+    outline: 2px solid var(--color-electric-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Barra de rolagem discreta (WebKit + Firefox). */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-void);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b2531;
+    border-radius: 999px;
+    border: 2px solid var(--color-void);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a3746;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1b2531 var(--color-void);
+  }
+
+  /* Remove o fundo amarelo do preenchimento automático do Chrome. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-soft);
+    -webkit-box-shadow: 0 0 0 1000px #0d131a inset;
+    caret-color: var(--color-soft);
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* As setas nativas do <select> não combinam com o tema escuro. */
+  select option {
+    background-color: #0d131a;
+    color: var(--color-soft);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   UTILITÁRIOS DE MARCA
+   ═══════════════════════════════════════════════════════════════════ */
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    #e8f0ff 0%,
+    #7da8ff 28%,
+    #2563eb 58%,
+    #0b3d91 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* O gradiente corta descendentes (g, y, p) sem este respiro. */
+  padding-bottom: 0.08em;
+}
+
+@utility text-metal {
+  background-image: linear-gradient(
+    175deg,
+    #ffffff 0%,
+    #e2e8f0 38%,
+    #94a3b8 62%,
+    #e2e8f0 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
+}
+
+/** Vidro escuro — base de todos os cards e do header rolado. */
+@utility glass {
+  background-color: color-mix(in oklab, #0d131a 72%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, #ffffff 7%, transparent);
+}
+
+/** Filete luminoso: divisor de 1px que acende no centro. */
+@utility hairline {
+  height: 1px;
+  width: 100%;
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklab, var(--color-electric) 55%, transparent) 50%,
+    transparent
+  );
+}
+
+/** Borda em gradiente sem truque de pseudo-elemento. */
+@utility border-glow {
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(#0d131a, #0d131a),
+    linear-gradient(
+      140deg,
+      color-mix(in oklab, #2563eb 70%, transparent),
+      color-mix(in oklab, #ffffff 10%, transparent) 45%,
+      transparent 75%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/** Máscara de esmaecimento nas bordas (usada em trilhos e marquees). */
+@utility mask-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+/** Textura de grade técnica — dá escala ao fundo preto. */
+@utility grid-texture {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, #ffffff 3.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, #ffffff 3.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 72px 72px;
+}
+
+/** Brilho radial que segue o cursor. Usar junto de `group`. */
+@utility spotlight {
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    color-mix(in oklab, #2563eb 16%, transparent),
+    transparent 72%
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   COMPONENTES
+   ═══════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* Aurora: manchas de luz profunda que respiram atrás do conteúdo.
+     Trabalha em camada própria para não repintar o texto. */
+  .aurora {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        42rem 32rem at 18% 12%,
+        color-mix(in oklab, #1d4ed8 20%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        38rem 30rem at 85% 72%,
+        color-mix(in oklab, #0b3d91 26%, transparent),
+        transparent 72%
+      );
+    filter: blur(28px);
+    animation: aurora-drift 26s var(--ease-in-out-quart) infinite alternate;
+    will-change: transform, opacity;
+  }
+
+  /* Ruído sutil: elimina o banding dos gradientes em telas grandes. */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Varredura de luz que atravessa um botão/card no hover. */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    translate: -120% 0;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      color-mix(in oklab, #ffffff 22%, transparent),
+      transparent
+    );
+    transition: translate 0.85s var(--ease-out-expo);
+  }
+  .sheen:hover::before,
+  .sheen:focus-visible::before {
+    translate: 120% 0;
+  }
+
+  /* Pulso luminoso da lâmpada do preloader. */
+  .ember-pulse {
+    animation: ember-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ANIMAÇÕES
+   ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.03);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ember-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(37, 99, 235, 0.55)) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 42px rgba(79, 133, 245, 0.95)) brightness(1.18);
+  }
+}
+
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes line-travel {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer utilities {
+  .animate-gradient-pan {
+    background-size: 200% 100%;
+    animation: gradient-pan 7s linear infinite;
+  }
+  .animate-marquee {
+    animation: marquee 38s linear infinite;
+  }
+  .animate-line-travel {
+    animation: line-travel 4.5s var(--ease-in-out-quart) infinite;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MOVIMENTO REDUZIDO
+   Respeita prefers-reduced-motion: nada se move, tudo continua legível.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .aurora {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   IMPRESSÃO
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

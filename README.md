@@ -1,0 +1,431 @@
+# NEW WRLD — site institucional
+
+> **Bem-vindo ao novo mundo.**
+> Site oficial da NEW WRLD: tecnologia, inovação, estratégia, marketing e
+> soluções digitais.
+
+Single-page application em React + TypeScript, com rotas acessórias para as
+páginas legais e para o erro 404. Dark mode, animações sensíveis à preferência
+de movimento do usuário e identidade visual aplicada a partir do material
+oficial da marca.
+
+---
+
+## Sumário
+
+1. [Começando](#começando)
+2. [Configuração](#configuração) ← **comece por aqui**
+3. [Ativar o envio do formulário](#ativar-o-envio-do-formulário)
+4. [Publicação](#publicação)
+5. [Estrutura do projeto](#estrutura-do-projeto)
+6. [Imagens](#imagens)
+7. [Sistema de design](#sistema-de-design)
+8. [Conteúdo editável](#conteúdo-editável)
+9. [Limitações conhecidas](#limitações-conhecidas)
+10. [Acessibilidade e performance](#acessibilidade-e-performance)
+
+---
+
+## Começando
+
+**Requisitos:** Node.js 20.19+ ou 22.12+ (testado em 24.19) e npm 10+.
+
+```bash
+npm install          # instala as dependências
+npm run dev          # ambiente local em http://localhost:5173
+```
+
+| Script                 | O que faz                                                      |
+| ---------------------- | -------------------------------------------------------------- |
+| `npm run dev`          | Servidor de desenvolvimento com recarga instantânea.             |
+| `npm run build`        | Checagem de tipos + build de produção em `dist/`.                |
+| `npm run preview`      | Serve o `dist/` localmente, igual à produção.                    |
+| `npm run lint`         | Só a checagem de tipos do TypeScript.                            |
+| `npm run format`       | Formata o código com Prettier.                                   |
+| `npm run images`       | Regera as imagens otimizadas e os favicons a partir de `Imagens/`. |
+
+> **Windows:** o `npm install` pode avisar que `sharp` e `esbuild` têm scripts
+> de instalação pendentes. Rode `npm approve-scripts sharp` e
+> `npm approve-scripts esbuild` uma vez.
+
+---
+
+## Configuração
+
+**Tudo o que muda de uma empresa para outra está em um único arquivo:**
+
+### 📄 [`src/config/site.ts`](src/config/site.ts)
+
+Os campos de contato estão **propositalmente vazios**. Nenhum telefone, e-mail,
+endereço ou perfil social foi inventado. A interface se adapta sozinha: o que
+não estiver preenchido é ocultado ou redirecionado para o formulário.
+
+| Campo                | Exemplo                              | Efeito se ficar vazio                              |
+| -------------------- | ------------------------------------ | -------------------------------------------------- |
+| `site.url`           | `https://newwrld.com.br`             | Links canônicos e Open Graph ficam relativos.       |
+| `contact.whatsapp`   | `5511999999999` (só dígitos, com 55) | Botão flutuante leva ao formulário em vez do chat.  |
+| `contact.email`      | `contato@newwrld.com.br`             | O canal de e-mail some do contato e do rodapé.      |
+| `contact.phone`      | `(11) 99999-9999`                    | Exibido no card de WhatsApp quando preenchido.      |
+| `contact.hours`      | `Segunda a sexta, 9h às 18h`         | Linha de horário some do formulário.                |
+| `social.instagram`   | `https://instagram.com/...`          | Ícone não é renderizado.                            |
+| `social.linkedin`    | `https://linkedin.com/company/...`   | Ícone não é renderizado.                            |
+| `forms.endpoint`     | veja a seção abaixo                  | **Formulário valida mas não envia** (aviso visível).|
+
+### Antes de publicar
+
+- [ ] Preencher `site.url`, `contact` e `social` em `src/config/site.ts`.
+- [ ] Ativar o envio do formulário (próxima seção).
+- [ ] Trocar as URLs relativas do bloco `og:image` em `index.html` pelo domínio
+      real (alguns validadores de Open Graph exigem URL absoluta).
+- [ ] Descomentar a linha `Sitemap:` em `public/robots.txt` com o domínio real.
+- [ ] Revisar `src/pages/Privacy.tsx` e `src/pages/Terms.tsx` com apoio jurídico.
+- [ ] Conferir se há depoimentos reais e autorizados antes de ligar
+      `features.testimonialsPublished`.
+
+---
+
+## Ativar o envio do formulário
+
+> ⚠️ **Estado atual: o formulário NÃO envia mensagens.**
+> Não existe back-end nem serviço de e-mail conectado. O formulário valida
+> todos os campos normalmente, mas, ao enviar, exibe um aviso explícito ao
+> visitante e oferece WhatsApp ou e-mail como alternativa (quando configurados).
+> Isso é intencional — melhor avisar do que simular um sucesso que não houve.
+
+Para ligar o envio, escolha **um** serviço e preencha `forms` em
+`src/config/site.ts`.
+
+### Opção A — Formspree (mais simples, tem plano gratuito)
+
+1. Crie um formulário em [formspree.io](https://formspree.io) e copie o
+   endpoint (`https://formspree.io/f/SEU_ID`).
+2. Em `src/config/site.ts`:
+
+```ts
+export const forms: Forms = {
+  endpoint: 'https://formspree.io/f/SEU_ID',
+  encoding: 'formdata',
+  extraFields: {},
+};
+```
+
+### Opção B — Web3Forms (sem cadastro, só uma chave)
+
+1. Pegue a `access_key` em [web3forms.com](https://web3forms.com).
+2. Em `src/config/site.ts`:
+
+```ts
+export const forms: Forms = {
+  endpoint: 'https://api.web3forms.com/submit',
+  encoding: 'json',
+  extraFields: {
+    access_key: 'SUA-CHAVE-AQUI',
+    subject: 'Novo contato pelo site NEW WRLD',
+  },
+};
+```
+
+### Opção C — Back-end próprio
+
+```ts
+export const forms: Forms = {
+  endpoint: 'https://api.seudominio.com.br/contato',
+  encoding: 'json',
+  extraFields: {},
+};
+```
+
+O corpo enviado é:
+
+```json
+{
+  "nome": "...",
+  "empresa": "...",
+  "whatsapp": "(11) 99999-9999",
+  "email": "...",
+  "servico": "...",
+  "mensagem": "...",
+  "origem": "https://.../#contato"
+}
+```
+
+Qualquer resposta HTTP 2xx é tratada como sucesso. Lembre de liberar CORS para
+o domínio do site.
+
+---
+
+## Publicação
+
+O build gera arquivos estáticos em `dist/`, servíveis por qualquer hospedagem.
+
+```bash
+npm run build
+```
+
+### Importante: reescrita de rotas (SPA)
+
+O site usa rotas reais (`/politica-de-privacidade`, `/termos-de-uso`). O
+servidor precisa devolver `index.html` para qualquer caminho desconhecido,
+senão essas páginas dão 404 ao serem acessadas diretamente.
+
+<details>
+<summary><strong>Vercel</strong></summary>
+
+Crie `vercel.json` na raiz:
+
+```json
+{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+```
+
+Depois: importe o repositório em [vercel.com](https://vercel.com). Build
+command `npm run build`, output `dist`.
+
+</details>
+
+<details>
+<summary><strong>Netlify</strong></summary>
+
+Crie `public/_redirects` com uma linha:
+
+```
+/*  /index.html  200
+```
+
+Build command `npm run build`, publish directory `dist`.
+
+</details>
+
+<details>
+<summary><strong>Hospedagem com cPanel / Apache</strong></summary>
+
+Envie o conteúdo de `dist/` para `public_html/` e crie um `.htaccess`:
+
+```apache
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+```
+
+</details>
+
+<details>
+<summary><strong>Nginx</strong></summary>
+
+```nginx
+location / {
+  try_files $uri $uri/ /index.html;
+}
+```
+
+</details>
+
+---
+
+## Estrutura do projeto
+
+```
+.
+├─ Imagens/                    Arquivos originais da marca (fonte da verdade)
+├─ public/                     Servido como está: favicons, robots, manifest
+├─ scripts/
+│  └─ optimize-images.mjs      Pipeline WebP + favicons + Open Graph
+└─ src/
+   ├─ config/site.ts           ⭐ Contatos, redes, integrações, navegação
+   ├─ data/
+   │  ├─ solutions.ts          As 8 soluções e o desenho do bento grid
+   │  ├─ projects.ts           Projetos conceituais do portfólio
+   │  └─ content.ts            Pilares, método, diferenciais, NFC, FAQ
+   ├─ assets/
+   │  ├─ images/               WebP gerados pelo pipeline
+   │  └─ lqip.json             Miniaturas embutidas para carregamento suave
+   ├─ styles/index.css         Tokens, utilitários e animações da marca
+   ├─ lib/                     Helpers puros (cn, máscaras, scroll, motion)
+   ├─ hooks/                   Movimento reduzido, seção ativa, spotlight…
+   ├─ components/
+   │  ├─ ui/                   Primitivas: Button, Container, GlowCard…
+   │  ├─ layout/               Header, Footer, Preloader, Embers, FAB
+   │  └─ sections/             Uma seção da home por arquivo
+   ├─ pages/                   Home, Privacy, Terms, NotFound
+   ├─ App.tsx                  Rotas e camadas globais
+   └─ main.tsx                 Ponto de entrada
+```
+
+### Onde mexer para cada tipo de mudança
+
+| Quero mudar…                     | Arquivo                               |
+| -------------------------------- | ------------------------------------- |
+| Telefone, e-mail, redes sociais  | `src/config/site.ts`                  |
+| Textos de uma seção              | `src/components/sections/<Seção>.tsx` |
+| Lista de serviços                | `src/data/solutions.ts`               |
+| Projetos do portfólio            | `src/data/projects.ts`                |
+| Perguntas do FAQ                 | `src/data/content.ts`                 |
+| Etapas do método / diferenciais  | `src/data/content.ts`                 |
+| Cores, fontes, espaçamentos      | `src/styles/index.css` (bloco `@theme`) |
+| Itens do menu                    | `src/config/site.ts` → `navigation`   |
+
+---
+
+## Imagens
+
+Os arquivos originais ficam em `Imagens/`. O pipeline converte tudo para WebP,
+recorta as logos e gera favicons e a imagem de compartilhamento:
+
+```bash
+npm run images
+```
+
+| Origem                              | Gerado                            | Onde aparece          |
+| ----------------------------------- | --------------------------------- | --------------------- |
+| Render do escritório com a lâmpada  | `hero-lampada-holografica.webp`   | Hero e fundo do contato |
+| Smartphone + leitor NFC             | `nfc-aproximacao.webp`            | Seção NFC             |
+| Lâmpada vertical com chama          | `lampada-chama-vertical.webp`     | Seção Sobre nós       |
+| Lockup NEW WRLD                     | `logo-lockup.webp`                | Cabeçalho e rodapé    |
+| Símbolo isolado da lâmpada          | `simbolo-lampada.webp`            | Favicon, preloader, detalhes |
+| —                                   | `public/og-image.jpg`             | Compartilhamento em redes |
+
+### Duas observações importantes
+
+**1. A marca gravada no hero foi apagada.** A render original traz o logotipo
+no canto superior esquerdo, exatamente onde fica o logo do cabeçalho. O
+pipeline copia um trecho limpo do próprio fundo por cima, com as bordas
+esmaecidas (`eraseHeroWatermark` em `scripts/optimize-images.mjs`). Se você
+trocar a imagem do hero, revise ou remova esse passo.
+
+**2. Duas imagens previstas no briefing não existiam no pacote:**
+
+- a foto de um profissional interagindo com holografia (seção Sobre nós) —
+  usamos no lugar o recorte vertical da lâmpada;
+- a render da sala de reuniões futurista (fundo do contato) — usamos a cena do
+  hero espelhada, recortada e muito escurecida.
+
+Quando os arquivos existirem, basta trocar os imports em
+`src/components/sections/About.tsx` e `src/components/sections/Contact.tsx`,
+e acrescentar os jobs correspondentes em `scripts/optimize-images.mjs`.
+
+> As cenas de escritório são **peças publicitárias conceituais** e não
+> representam uma sede física da empresa — isso está declarado nos Termos de uso.
+
+---
+
+## Sistema de design
+
+Tokens definidos em `src/styles/index.css`, dentro do bloco `@theme` do
+Tailwind v4. Alterar ali propaga para o site inteiro.
+
+### Paleta
+
+| Token               | Hex       | Uso                                   |
+| ------------------- | --------- | ------------------------------------- |
+| `electric`          | `#2563EB` | Azul elétrico — ações e destaques     |
+| `electric-900`/`deep` | `#0B3D91` | Azul profundo — fundos e gradientes  |
+| `surface`/`graphite` | `#0B0F14` | Grafite — superfícies                |
+| `void`              | `#05070A` | Preto do fundo da página              |
+| `soft`              | `#F8FAFC` | Branco suave — texto principal        |
+| `neutral-gray`      | `#64748B` | Cinza neutro — texto de apoio         |
+| `absolute`          | `#000000` | Preto absoluto — rodapé               |
+
+### Tipografia
+
+- **Montserrat** (600/700/800) — títulos, chamadas, números.
+- **Inter** (400/500/600) — textos, menus, interface.
+
+Carregadas do Google Fonts com `preconnect` e `display=swap`. Escalas fluidas
+(`text-display`, `text-h1`, `text-h2`, `text-h3`, `text-lead`, `text-eyebrow`)
+usam `clamp()` — não há breakpoints de tamanho de fonte espalhados pelo código.
+
+### Utilitários próprios
+
+`text-gradient`, `text-metal`, `glass`, `hairline`, `border-glow`,
+`grid-texture`, `spotlight`, `mask-fade-x`, `mask-fade-b`, além das classes
+`.aurora`, `.noise`, `.sheen` e `.ember-pulse`.
+
+---
+
+## Conteúdo editável
+
+### Projetos do portfólio — são conceitos
+
+Os oito itens de `src/data/projects.ts` são **peças demonstrativas**, criadas
+para mostrar linguagem visual e escopo. Estão rotulados como "Conceito" na
+interface, e o aviso aparece tanto no topo da seção quanto no detalhe de cada
+projeto. **Nenhum cliente, contrato ou resultado real é citado.**
+
+As capas são composições em CSS geradas pelo componente `ProjectMockup` — não
+são fotos de banco de imagens nem capturas de trabalhos entregues.
+
+Ao substituir por projetos reais: edite `src/data/projects.ts`, troque o
+`ProjectMockup` por um `<img>` com a captura, e remova o selo "Conceito" em
+`src/components/sections/Projects.tsx` e `ProjectDialog.tsx`.
+
+### Depoimentos — estrutura em demonstração
+
+A seção existe e mostra a estrutura pronta (foto, nome, empresa, estrelas,
+texto), mas **nenhum depoimento fictício é publicado**. Para ligar:
+
+1. preencha o array `testimonials` em
+   `src/components/sections/Testimonials.tsx` com depoimentos reais e
+   autorizados por escrito;
+2. mude `features.testimonialsPublished` para `true` em `src/config/site.ts`.
+
+Para remover a seção inteira, use `features.showTestimonialsSection: false`.
+
+### FAQ
+
+As respostas em `src/data/content.ts` são institucionais e **não citam preços,
+prazos nem garantias** — esses pontos dependem de cada projeto.
+
+---
+
+## Limitações conhecidas
+
+| # | Limitação | Como resolver |
+| - | --------- | ------------- |
+| 1 | **O formulário não envia.** Sem back-end ou serviço de e-mail conectado. | [Ativar o envio](#ativar-o-envio-do-formulário) |
+| 2 | Dados de contato e redes sociais em branco. | Preencher `src/config/site.ts` |
+| 3 | Duas imagens do briefing não existiam; há substitutas no lugar. | Ver [Imagens](#imagens) |
+| 4 | Projetos do portfólio são conceituais. | Trocar por trabalhos reais |
+| 5 | Sem depoimentos reais. | Coletar, autorizar e publicar |
+| 6 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
+| 7 | Sem `sitemap.xml`. | Gerar após definir o domínio |
+| 8 | Textos legais são modelo-base. | Revisar com apoio jurídico |
+
+---
+
+## Acessibilidade e performance
+
+**Acessibilidade**
+
+- HTML semântico (`header`, `nav`, `main`, `section`, `article`, `footer`).
+- Link "Pular para o conteúdo" como primeiro elemento focável.
+- Foco visível em azul elétrico em todos os controles.
+- Modal de projeto com foco preso, retorno de foco e fechamento por `Esc`.
+- Accordion do FAQ com `aria-expanded` e `aria-controls`.
+- Filtros do portfólio com `role="tablist"` e `aria-selected`.
+- Formulário com rótulos associados, `aria-invalid` e erros em texto.
+- Imagens decorativas com `alt=""` e `aria-hidden`.
+- **`prefers-reduced-motion` respeitado em toda parte:** parallax, partículas,
+  preloader e animações de entrada são desligados, e o conteúdo continua
+  totalmente legível e navegável.
+
+**Performance**
+
+- Imagens em WebP, dimensionadas para o uso real (o lockup do cabeçalho tem
+  800 px, não 1400).
+- `loading="lazy"` em tudo que está fora da primeira tela; o hero usa
+  `fetchpriority="high"`.
+- Miniaturas embutidas (LQIP) evitam o retângulo vazio enquanto a imagem carrega.
+- Páginas legais e 404 carregadas sob demanda (`React.lazy`).
+- React, Framer Motion e o código do site em chunks separados, para o cache do
+  navegador sobreviver aos deploys.
+- Partículas em um único `<canvas>` que pausa quando a aba perde o foco.
+- Animações restritas a `transform` e `opacity`.
+
+---
+
+© 2026 NEW WRLD. Todos os direitos reservados.
+**Bem-vindo ao novo mundo.**

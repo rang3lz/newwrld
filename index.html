@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05070A" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- ══ Identidade ══════════════════════════════════════════ -->
+    <title>NEW WRLD — Bem-vindo ao novo mundo.</title>
+    <meta
+      name="description"
+      content="A NEW WRLD conecta tecnologia, criatividade e estratégia para transformar negócios: sites, e-commerce, branding, marketing digital, automação com IA e soluções NFC."
+    />
+    <meta name="author" content="NEW WRLD" />
+    <meta
+      name="keywords"
+      content="desenvolvimento de sites, e-commerce, branding, identidade visual, marketing digital, inteligência artificial, automação, tecnologia NFC, presença digital, NEW WRLD"
+    />
+    <meta name="robots" content="index, follow" />
+
+    <!-- ══ Ícones ══════════════════════════════════════════════ -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- ══ Open Graph ══════════════════════════════════════════
+         Ao publicar, troque as URLs absolutas abaixo pelo domínio
+         real — e preencha `site.url` em src/config/site.ts.      -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEW WRLD" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="NEW WRLD — Bem-vindo ao novo mundo." />
+    <meta
+      property="og:description"
+      content="Transformamos ideias em soluções digitais e conectamos negócios ao futuro através da tecnologia, criatividade e estratégia."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Lâmpada holográfica envolta em chama azul sobre uma mesa de escritório futurista, com a marca NEW WRLD."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NEW WRLD — Bem-vindo ao novo mundo." />
+    <meta
+      name="twitter:description"
+      content="Tecnologia, estratégia e criatividade para conectar o seu negócio ao futuro."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- ══ Tipografia ══════════════════════════════════════════
+         Montserrat para títulos, Inter para texto. `display=swap`
+         evita texto invisível enquanto as fontes carregam.       -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+      />
+    </noscript>
+
+    <!-- ══ Dados estruturados ══════════════════════════════════
+         Apenas fatos verificáveis. Telefone, e-mail, endereço e
+         perfis sociais entram aqui depois de preenchidos em
+         src/config/site.ts — não invente valores.                -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "NEW WRLD",
+        "slogan": "Bem-vindo ao novo mundo.",
+        "description": "A NEW WRLD conecta tecnologia, criatividade e estratégia para transformar negócios, fortalecer marcas, otimizar processos e criar novas oportunidades de crescimento.",
+        "logo": "/favicon-512.png",
+        "image": "/og-image.jpg",
+        "knowsAbout": [
+          "Desenvolvimento de sites",
+          "E-commerce",
+          "Branding e identidade visual",
+          "Marketing digital",
+          "Inteligência artificial e automação",
+          "Tecnologia NFC",
+          "Estratégia comercial",
+          "Presença digital"
+        ]
+      }
+    </script>
+
+    <!-- Fundo pintado antes do React montar: sem flash branco. -->
+    <style>
+      html,
+      body,
+      #root {
+        min-height: 100%;
+        background-color: #05070a;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div
+        style="
+          max-width: 36rem;
+          margin: 6rem auto;
+          padding: 0 1.5rem;
+          color: #f8fafc;
+          font-family: system-ui, sans-serif;
+          text-align: center;
+        "
+      >
+        <h1 style="font-size: 1.5rem">NEW WRLD</h1>
+        <p style="margin-top: 1rem; color: #94a3b8; line-height: 1.7">
+          Este site precisa de JavaScript para funcionar. Ative-o no seu navegador
+          para conhecer nossas soluções em tecnologia, estratégia e inovação.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
