@@ -90,7 +90,10 @@ export function Header() {
                       onClick={go(item.id)}
                       aria-current={isActive ? 'true' : undefined}
                       className={cn(
-                        'relative block rounded-full px-3.5 py-2 text-sm transition-colors duration-300',
+                        // px-3 em lg: com sete itens o menu passa a 15px
+                        // de estourar a largura útil em 1024px. A folga
+                        // maior volta em xl, onde sobra espaço.
+                        'relative block rounded-full px-3 py-2 text-sm transition-colors duration-300 xl:px-3.5',
                         isActive ? 'text-white' : 'text-slate-400 hover:text-white',
                       )}
                     >

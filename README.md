@@ -239,6 +239,7 @@ location / {
    ├─ data/
    │  ├─ solutions.ts          As 8 soluções e o desenho do bento grid
    │  ├─ projects.ts           Projetos conceituais do portfólio
+   │  ├─ previewTemplates.ts   Textos da prévia instantânea (#previa)
    │  └─ content.ts            Pilares, método, diferenciais, NFC, FAQ
    ├─ assets/
    │  ├─ images/               WebP gerados pelo pipeline
@@ -264,6 +265,7 @@ location / {
 | Lista de serviços                | `src/data/solutions.ts`               |
 | Projetos do portfólio            | `src/data/projects.ts`                |
 | Perguntas do FAQ                 | `src/data/content.ts`                 |
+| Segmentos e textos da prévia     | `src/data/previewTemplates.ts`        |
 | Etapas do método / diferenciais  | `src/data/content.ts`                 |
 | Cores, fontes, espaçamentos      | `src/styles/index.css` (bloco `@theme`) |
 | Itens do menu                    | `src/config/site.ts` → `navigation`   |
@@ -401,6 +403,30 @@ Para remover a seção inteira, use `features.showTestimonialsSection: false`.
 As respostas em `src/data/content.ts` são institucionais e **não citam preços,
 prazos nem garantias** — esses pontos dependem de cada projeto.
 
+### Prévia instantânea — template, não IA
+
+A seção `#previa` ([`Preview.tsx`](src/components/sections/Preview.tsx) +
+[`PreviewFrame.tsx`](src/components/sections/PreviewFrame.tsx)) deixa o visitante
+digitar o nome do próprio negócio e ver uma página se montar na hora.
+
+**Não há IA, chave de API, servidor nem custo por uso.** É composição de template
+em [`src/data/previewTemplates.ts`](src/data/previewTemplates.ts): seis segmentos
+× quatro formatos (site, landing, loja, cardápio) × seis cores. Tudo acontece no
+navegador do visitante — nada é enviado para fora e nada é salvo. O aviso no fim
+da seção promete exatamente isso ao visitante; **se um dia a prévia passar a
+chamar um serviço externo, esse texto precisa mudar junto.**
+
+Três regras ao mexer:
+
+- **Preços e itens são exemplos de preenchimento.** Não representam tabela da
+  NEW WRLD nem de cliente nenhum. Mantenha-os genéricos e redondos.
+- **O nome entra sempre no começo do título**, seguido de pontuação
+  (`${brand}: …`). Assim a frase funciona com qualquer nome, sem depender de
+  gênero ou artigo.
+- **A maquete reorganiza pela largura dela, não pela da tela.** As variantes
+  `@xl:` vêm de uma container query. Trocar por `lg:` quebra dois casos de uma
+  vez: o quadro de celular no monitor e a janela de navegador no celular.
+
 ---
 
 ## Limitações conhecidas
@@ -416,6 +442,7 @@ prazos nem garantias** — esses pontos dependem de cada projeto.
 | 6 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
 | 7 | Sem `sitemap.xml`. | Gerar após definir o domínio |
 | 8 | Textos legais são modelo-base. | Revisar com apoio jurídico |
+| 9 | A prévia cobre seis segmentos fixos. Quem não se encaixa escolhe o mais próximo. | Acrescentar um segmento em `previewTemplates.ts` |
 
 ---
 
@@ -431,6 +458,10 @@ prazos nem garantias** — esses pontos dependem de cada projeto.
 - Filtros do portfólio com `role="tablist"` e `aria-selected`.
 - Formulário com rótulos associados, `aria-invalid` e erros em texto.
 - Imagens decorativas com `alt=""` e `aria-hidden`.
+- Maquete da prévia marcada como `aria-hidden` — é desenho, não interface — com
+  um resumo em texto (`aria-live`) que descreve o que está sendo mostrado. O
+  resumo **não** inclui o nome digitado, senão o leitor de tela anunciaria cada
+  tecla. Por isso nada dentro da maquete é focável: só `<span>`, nunca `<button>`.
 - **`prefers-reduced-motion` respeitado em toda parte:** parallax, partículas,
   preloader e animações de entrada são desligados, e o conteúdo continua
   totalmente legível e navegável.

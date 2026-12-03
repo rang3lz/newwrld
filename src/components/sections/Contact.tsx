@@ -100,7 +100,7 @@ export function Contact() {
           {/* ─── Chamada ────────────────────────────────────────── */}
           <div className="lg:col-span-5">
             <Reveal>
-              <Eyebrow index="09">Contato</Eyebrow>
+              <Eyebrow index="10">Contato</Eyebrow>
             </Reveal>
 
             <Reveal delay={0.08}>

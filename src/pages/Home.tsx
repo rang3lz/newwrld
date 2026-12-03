@@ -7,6 +7,7 @@ import { Method } from '@/components/sections/Method';
 import { Differentials } from '@/components/sections/Differentials';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { Faq } from '@/components/sections/Faq';
+import { Preview } from '@/components/sections/Preview';
 import { Contact } from '@/components/sections/Contact';
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <Differentials />
       <Testimonials />
       <Faq />
+      <Preview />
       <Contact />
     </>
   );

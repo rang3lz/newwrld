@@ -206,6 +206,7 @@ export const navigation = [
   { label: 'Soluções', href: '#solucoes', id: 'solucoes' },
   { label: 'Projetos', href: '#projetos', id: 'projetos' },
   { label: 'Nosso método', href: '#metodo', id: 'metodo' },
+  { label: 'Prévia', href: '#previa', id: 'previa' },
   { label: 'Contato', href: '#contato', id: 'contato' },
 ] as const;
 
