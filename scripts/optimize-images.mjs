@@ -98,6 +98,18 @@ const CONCEPT_ART = [
     product: { l: 0.08, t: 0.135, w: 0.85, h: 0.44 },
   },
   { slug: 'landing-page', product: { l: 0.11, t: 0.145, w: 0.8, h: 0.43 } },
+  /* Brandboard. Diferente das outras artes conceituais, aqui o selo
+     "Conceito" gravado invade a faixa do painel do logotipo: ele
+     termina em y≈0.082, enquanto o painel começa em y≈0.080. Cortar
+     pela esquerda não resolvia (o selo vai até x≈0.32, bem dentro do
+     painel), então o corte é por cima — `t` entra 3 px DEPOIS do topo
+     do painel. Perde-se um fio da moldura luminosa e, em troca, não
+     sobra nenhum resto dourado no topo, que o card redesenharia logo
+     acima com o seu próprio selo. */
+  {
+    slug: 'reposicionamento',
+    product: { l: 0.162, t: 0.0835, w: 0.701, h: 0.3715 },
+  },
 ];
 
 /** @type {{from:string,to:string,width?:number,quality?:number,dir?:string}[]} */
@@ -307,7 +319,10 @@ async function composeNfcCover(source, box, hide) {
 
   const feathered = await sharp(product)
     .composite([
-      { input: softMask(pw, ph, Math.round(Math.min(pw, ph) * 0.07)), blend: 'dest-in' },
+      {
+        input: softMask(pw, ph, Math.round(Math.min(pw, ph) * 0.07)),
+        blend: 'dest-in',
+      },
     ])
     .png()
     .toBuffer();

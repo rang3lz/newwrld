@@ -240,7 +240,7 @@ location / {
    │  ├─ solutions.ts          As 8 soluções e o desenho do bento grid
    │  ├─ projects.ts           Projetos conceituais do portfólio
    │  ├─ previewTemplates.ts   Textos da prévia instantânea (#previa)
-   │  └─ content.ts            Pilares, método, diferenciais, NFC, FAQ
+   │  └─ content.ts            Pilares, método, diferenciais, FAQ
    ├─ assets/
    │  ├─ images/               WebP gerados pelo pipeline
    │  └─ lqip.json             Miniaturas embutidas para carregamento suave
@@ -284,12 +284,12 @@ npm run images
 | Origem                              | Gerado                            | Onde aparece          |
 | ----------------------------------- | --------------------------------- | --------------------- |
 | Render do escritório com a lâmpada  | `hero-lampada-holografica.webp`   | Hero e fundo do contato |
-| Smartphone + leitor NFC             | `nfc-aproximacao.webp`            | Seção NFC             |
+| Smartphone + leitor NFC             | `nfc-aproximacao.webp`            | — (ilustrava a seção NFC, removida) |
 | Lâmpada vertical com chama          | `lampada-chama-vertical.webp`     | Seção Sobre nós       |
 | Lockup NEW WRLD                     | `logo-lockup.webp`                | Cabeçalho e rodapé    |
 | Símbolo isolado da lâmpada          | `simbolo-lampada.webp`            | Favicon, preloader, detalhes |
-| 5 artes de produto NFC (`nfc-*`)    | `nfc-art-*` e `nfc-cover-*`       | Galeria NFC e capas do portfólio |
-| 4 artes de conceito (`conceito-*`)  | `conceito-cover-*`                | Capas do portfólio    |
+| 5 artes de produto NFC (`nfc-*`)    | `nfc-art-*` e `nfc-cover-*`       | Capas do portfólio (só as `nfc-cover-*`; as `nfc-art-*` ficaram sem uso com a saída da seção NFC) |
+| 5 artes de conceito (`conceito-*`)  | `conceito-cover-*`                | Capas do portfólio    |
 | —                                   | `public/og-image.jpg`             | Compartilhamento em redes |
 
 ### As capas do portfólio são compostas, não recortadas
@@ -378,9 +378,10 @@ Os dez itens de `src/data/projects.ts` se dividem pelo campo `concept`:
   real é citado.** Os nomes descrevem o tipo de trabalho em vez de inventar uma
   marca fictícia, que dava a impressão errada de ser um cliente.
 
-Nove dos dez cards usam imagem (`image`). O décimo, "Reposicionamento de
-marca", ainda não tem arte e cai na composição em CSS do componente
-`ProjectMockup` — que é o comportamento automático quando `image` está ausente.
+Os dez cards usam imagem (`image`). O componente `ProjectMockup` segue no
+projeto como rede de segurança: quando um card não tem `image`, ele desenha
+uma composição em CSS no lugar — é o comportamento automático, não um estado
+de erro.
 
 Ao promover um conceito a trabalho entregue: troque `concept` para `false`,
 atualize `name`, `summary` e `scope`, e aponte `image` para a captura real.
@@ -437,7 +438,6 @@ Três regras ao mexer:
 | 2 | Dados de contato e redes sociais em branco. | Preencher `src/config/site.ts` |
 | 3 | Duas imagens do briefing não existiam; há substitutas no lugar. | Ver [Imagens](#imagens) |
 | 4 | Cinco dos dez projetos são conceitos (os de site, marca e loja). Os cinco de NFC são produtos reais. | Trocar os conceitos por trabalhos entregues |
-| 4b | "Reposicionamento de marca" é o único card ainda sem arte: usa a capa gerada em CSS. | Produzir a arte e acrescentar `image` em `projects.ts` |
 | 5 | Sem depoimentos reais. | Coletar, autorizar e publicar |
 | 6 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
 | 7 | Sem `sitemap.xml`. | Gerar após definir o domínio |

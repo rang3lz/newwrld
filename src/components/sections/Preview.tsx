@@ -164,7 +164,7 @@ export function Preview() {
       <Container>
         <header className="max-w-3xl">
           <Reveal>
-            <Eyebrow index="09">Prévia instantânea</Eyebrow>
+            <Eyebrow index="08">Prévia instantânea</Eyebrow>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mt-6 font-display text-h1 font-bold text-soft">

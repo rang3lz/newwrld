@@ -156,7 +156,7 @@ export function Testimonials() {
         <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <Reveal>
-              <Eyebrow index="07">Depoimentos</Eyebrow>
+              <Eyebrow index="06">Depoimentos</Eyebrow>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="mt-6 font-display text-h1 font-bold text-soft">

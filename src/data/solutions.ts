@@ -72,7 +72,10 @@ export const solutions: Solution[] = [
     icon: Nfc,
     span: 'lg:col-span-4 lg:row-span-2',
     featured: true,
-    href: '#nfc',
+    /* Apontava para a seção #nfc, que foi removida da home. As peças
+       NFC reais continuam no portfólio, que tem filtro próprio para
+       elas — é o destino honesto para quem clica em "Saiba mais". */
+    href: '#projetos',
   },
   {
     id: 'marketing',

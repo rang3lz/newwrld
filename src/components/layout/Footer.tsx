@@ -206,8 +206,15 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              {contact.location && (
-                <li className="text-slate-500">{contact.location}</li>
+              {contact.locationOnsite && (
+                <li className="text-slate-500">
+                  Presencial · {contact.locationOnsite}
+                </li>
+              )}
+              {contact.locationRemote && (
+                <li className="text-slate-500">
+                  Remoto · {contact.locationRemote}
+                </li>
               )}
               <li>
                 <a

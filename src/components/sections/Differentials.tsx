@@ -18,7 +18,7 @@ export function Differentials() {
       <Container>
         <header className="mx-auto max-w-2xl text-center">
           <Reveal>
-            <Eyebrow index="06" align="center">
+            <Eyebrow index="05" align="center">
               Diferenciais
             </Eyebrow>
           </Reveal>

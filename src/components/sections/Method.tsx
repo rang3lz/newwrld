@@ -27,7 +27,7 @@ export function Method() {
       <Container>
         <header className="max-w-2xl">
           <Reveal>
-            <Eyebrow index="05">Nosso método</Eyebrow>
+            <Eyebrow index="04">Nosso método</Eyebrow>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mt-6 font-display text-h1 font-bold text-soft">

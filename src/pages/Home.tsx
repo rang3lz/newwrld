@@ -1,7 +1,6 @@
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
 import { Solutions } from '@/components/sections/Solutions';
-import { Nfc } from '@/components/sections/Nfc';
 import { Projects } from '@/components/sections/Projects';
 import { Method } from '@/components/sections/Method';
 import { Differentials } from '@/components/sections/Differentials';
@@ -16,7 +15,6 @@ export default function Home() {
       <Hero />
       <About />
       <Solutions />
-      <Nfc />
       <Projects />
       <Method />
       <Differentials />

@@ -10,17 +10,17 @@ import { site } from '@/config/site';
 import flameImage from '@/assets/images/lampada-chama-vertical.webp';
 
 /*
- * NÃƒO animar a chama com filtro SVG.
+ * NÃO animar a chama com filtro SVG.
  *
- * Foi tentado: `feTurbulence` + `feDisplacementMap` sobre uma cÃ³pia
+ * Foi tentado: `feTurbulence` + `feDisplacementMap` sobre uma cópia
  * da imagem fazia os pixels da chama ondularem de verdade, e travava
- * a pÃ¡gina â€” 326 ms de tarefas longas a cada 4 s, contra 62 ms sem o
- * filtro, mesmo jÃ¡ restrito a desktop, Ã  seÃ§Ã£o visÃ­vel e a 58% da
- * Ã¡rea. O navegador refaz o campo de ruÃ­do a cada quadro, na CPU.
+ * a página — 326 ms de tarefas longas a cada 4 s, contra 62 ms sem o
+ * filtro, mesmo já restrito a desktop, à seção visível e a 58% da
+ * área. O navegador refaz o campo de ruído a cada quadro, na CPU.
  *
- * Se a chama precisar se mexer um dia, o caminho Ã© um vÃ­deo curto em
+ * Se a chama precisar se mexer um dia, o caminho é um vídeo curto em
  * loop (`<video muted playsinline>` com `poster`), que roda no
- * decodificador de vÃ­deo e nÃ£o na thread principal.
+ * decodificador de vídeo e não na thread principal.
  */
 export function About() {
   const reduced = useReducedMotion();
@@ -36,19 +36,17 @@ export function About() {
     <Section id="sobre" ariaLabel="Sobre a NEW WRLD" divider={false}>
       <Container>
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* â”€â”€â”€ Texto â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+          {/* ─── Texto ──────────────────────────────────────────── */}
           <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow index="01">Sobre nÃ³s</Eyebrow>
+              <Eyebrow index="01">Sobre nós</Eyebrow>
             </Reveal>
 
             <Reveal delay={0.08}>
               <h2 className="mt-6 font-display text-h1 font-bold">
-                <span className="text-soft">
-                  NÃ£o apenas acompanhamos o futuro.
-                </span>
+                <span className="text-soft">Não apenas acompanhamos o futuro.</span>
                 <br />
-                <span className="text-gradient">NÃ³s o construÃ­mos.</span>
+                <span className="text-gradient">Nós o construímos.</span>
               </h2>
             </Reveal>
 
@@ -56,17 +54,17 @@ export function About() {
               <div className="mt-7 max-w-xl space-y-5 text-lead text-slate-400">
                 <p>
                   A {site.name} nasceu para transformar a maneira como empresas se
-                  conectam ao mundo digital. Unimos estratÃ©gia, criatividade e
-                  tecnologia para desenvolver soluÃ§Ãµes que fazem sentido para o
-                  seu negÃ³cio.
+                  conectam ao mundo digital. Unimos estratégia, criatividade e
+                  tecnologia para desenvolver soluções que fazem sentido para o seu
+                  negócio.
                 </p>
                 <p className="text-slate-300">
-                  Mais do que oferecer serviÃ§os, queremos construir possibilidades.
+                  Mais do que oferecer serviços, queremos construir possibilidades.
                 </p>
               </div>
             </Reveal>
 
-            {/* â”€â”€â”€ Quatro pilares â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+            {/* ─── Quatro pilares ─────────────────────────────── */}
             <ul
               className="mt-12 grid gap-px overflow-hidden rounded-card
                            border border-white/8 bg-white/6 sm:grid-cols-2"
@@ -105,7 +103,7 @@ export function About() {
             </ul>
           </div>
 
-          {/* â”€â”€â”€ PeÃ§a visual â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+          {/* ─── Peça visual ────────────────────────────────────── */}
           <div
             ref={figureRef}
             className="relative lg:col-span-5 lg:sticky lg:top-28"
@@ -124,16 +122,16 @@ export function About() {
                 />
                 <motion.img
                   src={flameImage}
-                  alt="LÃ¢mpada incandescente envolvida por uma chama de luz azul, sÃ­mbolo visual da NEW WRLD."
+                  alt="Lâmpada incandescente envolvida por uma chama de luz azul, símbolo visual da NEW WRLD."
                   width={374}
                   height={941}
                   loading="lazy"
                   decoding="async"
                   style={reduced ? undefined : { y }}
-                  /* A arte original Ã© um recorte muito alto (1:2,5).
-                     Ancorar em 78% da altura mantÃ©m a lÃ¢mpada no quadro
-                     com a chama subindo â€” recortar pelo centro deixaria
-                     sÃ³ a fumaÃ§a, sem o sÃ­mbolo reconhecÃ­vel. */
+                  /* A arte original é um recorte muito alto (1:2,5).
+                     Ancorar em 78% da altura mantém a lâmpada no quadro
+                     com a chama subindo — recortar pelo centro deixaria
+                     só a fumaça, sem o símbolo reconhecível. */
                   className="aspect-[3/4.1] w-full scale-[1.02] object-cover
                              object-[center_78%]"
                 />

@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Globe, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
@@ -55,11 +55,21 @@ export function Contact() {
           href: `tel:${contact.phone.replace(/\D/g, '')}`,
         }
       : null,
-    contact.location
+    /* Presencial e remoto são dois itens, não uma frase só: juntos
+       o texto ficava longo demais para o item e não dava para ler. */
+    contact.locationOnsite
       ? {
           icon: MapPin,
-          label: 'Atendimento',
-          value: contact.location,
+          label: 'Presencial',
+          value: contact.locationOnsite,
+          href: null,
+        }
+      : null,
+    contact.locationRemote
+      ? {
+          icon: Globe,
+          label: 'Remoto',
+          value: contact.locationRemote,
           href: null,
         }
       : null,
@@ -100,7 +110,7 @@ export function Contact() {
           {/* ─── Chamada ────────────────────────────────────────── */}
           <div className="lg:col-span-5">
             <Reveal>
-              <Eyebrow index="10">Contato</Eyebrow>
+              <Eyebrow index="09">Contato</Eyebrow>
             </Reveal>
 
             <Reveal delay={0.08}>

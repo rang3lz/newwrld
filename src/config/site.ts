@@ -37,7 +37,8 @@ type Contact = {
   whatsappMessage: string;
   email: string;
   phone: string;
-  location: string;
+  locationOnsite: string;
+  locationRemote: string;
   hours: string;
 };
 
@@ -102,10 +103,23 @@ export const contact: Contact = {
 
   /**
    * Localização apenas descritiva — não é um endereço de sede.
-   * Ex.: 'Atendimento presencial em Belo Horizonte · MG e remoto para todo o Brasil'
+   *
+   * São DOIS campos de propósito. Numa linha só, a frase inteira
+   * ("Atendimento presencial em Belo Horizonte · MG e remoto para
+   * todo o Brasil") estourava o item do cartão de contato e ficava
+   * ilegível. Separados, cada modalidade vira um item próprio, com
+   * rótulo e ícone próprios.
+   *
+   * Escreva valores curtos: o rótulo ("Presencial" / "Remoto") já
+   * diz a modalidade, então não repita a palavra aqui. Deixe vazio
+   * o que não se aplica — o item some sozinho da lista e do rodapé.
    */
-  location:
-    'Atendimento presencial em Belo Horizonte · MG e remoto para todo o Brasil',
+
+  /** Praça do atendimento presencial. Ex.: 'Belo Horizonte · MG' */
+  locationOnsite: 'Belo Horizonte · MG',
+
+  /** Alcance do atendimento remoto. Ex.: 'Todo o Brasil' */
+  locationRemote: 'Todo o Brasil',
 
   /** Horário de atendimento. Ex.: 'Segunda a sexta, 9h às 18h' */
   hours: '',

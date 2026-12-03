@@ -1,6 +1,7 @@
 import coverIdentidade from '@/assets/images/conceito-cover-identidade-visual.webp';
 import coverLanding from '@/assets/images/conceito-cover-landing-page.webp';
 import coverLoja from '@/assets/images/conceito-cover-loja-virtual.webp';
+import coverReposicionamento from '@/assets/images/conceito-cover-reposicionamento.webp';
 import coverSite from '@/assets/images/conceito-cover-site-institucional.webp';
 import coverCardapio from '@/assets/images/nfc-cover-cardapio-digital.webp';
 import coverCartao from '@/assets/images/nfc-cover-cartao-visita.webp';
@@ -179,6 +180,8 @@ export const projects: Project[] = [
       'Exercício de reposicionamento: da marca antiga ao novo sistema, com régua de aplicação e tom de voz.',
     scope: ['Diagnóstico', 'Marca', 'Guia de uso'],
     concept: true,
+    image: coverReposicionamento,
+    alt: 'Painel de sistema de marca: logotipo da NEW WRLD com a chama, paleta de três cores com os códigos hexadecimais, amostra tipográfica da Inter e variações do símbolo.',
     mockup: 'brand',
     hue: 204,
   },

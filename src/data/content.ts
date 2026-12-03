@@ -16,12 +16,6 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react';
-import artCardapio from '@/assets/images/nfc-art-cardapio-digital.webp';
-import artCartao from '@/assets/images/nfc-art-cartao-visita.webp';
-import artGoogle from '@/assets/images/nfc-art-placa-google.webp';
-import artInstagram from '@/assets/images/nfc-art-placa-instagram.webp';
-import artSolucoes from '@/assets/images/nfc-art-solucoes-personalizadas.webp';
-
 /* ═══════════════════════════════════════════════════════════════════
    PILARES — seção "Sobre nós"
    ═══════════════════════════════════════════════════════════════════ */
@@ -165,53 +159,26 @@ export const differentials: Differential[] = [
 ];
 
 /* ═══════════════════════════════════════════════════════════════════
-   PRODUTOS NFC
-   ═══════════════════════════════════════════════════════════════════ */
+   PRODUTOS NFC — REMOVIDOS DAQUI
+   ═══════════════════════════════════════════════════════════════════
 
-/**
- * `art` é a arte oficial da peça, no formato vertical em que foi
- * produzida (4:5, com o título gravado). É usada inteira na galeria
- * da seção NFC. A versão recortada só do produto, para a capa dos
- * cards de portfólio, é gerada em paralelo pelo pipeline de imagens
- * e vive em `src/data/projects.ts`.
- */
-export const nfcProducts = [
-  {
-    title: 'Placas de avaliações do Google',
-    description:
-      'O cliente aproxima o celular e chega direto na tela de avaliação do seu perfil.',
-    art: artGoogle,
-    alt: 'Arte da placa NFC de avaliações do Google, em acrílico iluminado em azul.',
-  },
-  {
-    title: 'Placas inteligentes para Instagram',
-    description:
-      'Um toque abre o seu perfil e sugere o seguir, sem o cliente precisar procurar.',
-    art: artInstagram,
-    alt: 'Arte da placa NFC para Instagram, em acrílico iluminado em azul.',
-  },
-  {
-    title: 'Cartões de visita NFC personalizados',
-    description:
-      'Contato, redes e portfólio transmitidos por aproximação, sem aplicativo.',
-    art: artCartao,
-    alt: 'Arte do cartão de visita NFC preto fosco com a marca NEW WRLD.',
-  },
-  {
-    title: 'Cardápios digitais por aproximação',
-    description:
-      'Cardápio sempre atualizado, acessado na mesa e editável a qualquer momento.',
-    art: artCardapio,
-    alt: 'Arte do cardápio digital por aproximação: placa NFC ao lado de um celular com o cardápio aberto.',
-  },
-  {
-    title: 'Soluções NFC personalizadas',
-    description:
-      'Peças sob medida para o fluxo de atendimento específico da sua empresa.',
-    art: artSolucoes,
-    alt: 'Arte das soluções NFC personalizadas: peça quadrada iluminada com o símbolo da chama NEW WRLD.',
-  },
-];
+   A seção "Tecnologia NFC" (#nfc) saiu da home, e com ela o único
+   lugar que renderizava a lista `nfcProducts`. A lista foi removida
+   junto, de propósito: enquanto os imports das artes existiam aqui,
+   o Vite emitia os cinco arquivos `nfc-art-*.webp` na build (~348 kB)
+   mesmo sem nenhuma tela usá-los — exportar sem importar não basta
+   para o bundler descartar um asset.
+
+   NADA DE IRREVERSÍVEL ACONTECEU:
+     · As artes continuam em `src/assets/images/nfc-art-*.webp`.
+     · As peças seguem no portfólio, com capa própria
+       (`nfc-cover-*.webp`), em `src/data/projects.ts`.
+     · O histórico tem a lista completa no commit anterior.
+
+   Para trazer a seção de volta: recupere `src/components/sections/Nfc.tsx`
+   do histórico, recrie a lista e ligue o componente em
+   `src/pages/Home.tsx` — lembrando de renumerar os `Eyebrow`.
+   ═══════════════════════════════════════════════════════════════════ */
 
 /* ═══════════════════════════════════════════════════════════════════
    PERGUNTAS FREQUENTES

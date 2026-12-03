@@ -24,7 +24,7 @@ export function Faq() {
           {/* ─── Cabeçalho fixo na coluna lateral ───────────────── */}
           <header className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
             <Reveal>
-              <Eyebrow index="08">Perguntas frequentes</Eyebrow>
+              <Eyebrow index="07">Perguntas frequentes</Eyebrow>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="mt-6 font-display text-h1 font-bold text-soft">

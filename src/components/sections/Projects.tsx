@@ -5,8 +5,9 @@ import { Section } from '@/components/ui/Section';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Reveal } from '@/components/ui/Reveal';
+import { LinkButton } from '@/components/ui/Button';
 import { EASE } from '@/lib/motion';
-import { cn } from '@/lib/utils';
+import { cn, scrollToId } from '@/lib/utils';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useSpotlight } from '@/hooks/useSpotlight';
 import {
@@ -132,7 +133,7 @@ export function Projects() {
         <header className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <Reveal>
-              <Eyebrow index="04">Projetos e portfólio</Eyebrow>
+              <Eyebrow index="03">Projetos e portfólio</Eyebrow>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="mt-6 font-display text-h1 font-bold text-soft">
@@ -154,11 +155,12 @@ export function Projects() {
                 className="mt-0.5 size-4 shrink-0 text-amber-200/80"
               />
               <span>
-                As peças de <strong className="font-semibold">tecnologia NFC</strong>{' '}
-                são produtos reais da NEW WRLD. As demais estão marcadas como{' '}
+                As peças de{' '}
+                <strong className="font-semibold">tecnologia NFC</strong> são
+                produtos reais da NEW WRLD. As demais estão marcadas como{' '}
                 <strong className="font-semibold">conceito</strong>: demonstram
-                linguagem visual e escopo de trabalho, e não representam clientes
-                ou projetos entregues.
+                linguagem visual e escopo de trabalho, e não representam clientes ou
+                projetos entregues.
               </span>
             </p>
           </Reveal>
@@ -240,6 +242,42 @@ export function Projects() {
             ))}
           </AnimatePresence>
         </motion.ul>
+
+        {/* ── Ponte para a prévia ────────────────────────────────────
+            O visitante acabou de ver o que a NEW WRLD faz para os
+            outros; o passo natural é ver como ficaria o dele. A
+            seção #previa fica logo adiante na mesma página, então
+            isto é uma rolagem — não uma saída do site. */}
+        <Reveal delay={0.1}>
+          <div
+            className="mt-14 flex flex-col gap-6 rounded-card border border-white/8
+                       bg-white/[0.022] p-6 sm:flex-row sm:items-center
+                       sm:justify-between sm:gap-10 sm:p-8"
+          >
+            <div className="max-w-xl">
+              <h3 className="font-display text-h3 font-semibold text-soft">
+                E o seu, como ficaria?
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-500">
+                Monte uma prévia do seu segmento em segundos, aqui mesmo na página —
+                sem cadastro, sem custo e sem compromisso.
+              </p>
+            </div>
+
+            <LinkButton
+              href="#previa"
+              size="lg"
+              arrow
+              className="shrink-0 max-sm:w-full"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId('previa', reduced);
+              }}
+            >
+              Ver a prévia do seu
+            </LinkButton>
+          </div>
+        </Reveal>
       </Container>
 
       <ProjectDialog project={selected} onClose={() => setSelected(null)} />
