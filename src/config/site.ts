@@ -99,14 +99,14 @@ export const contact: Contact = {
    * Ex.: '5511999999999'  (55 = Brasil, 11 = DDD)
    * Vazio → o botão flutuante leva ao formulário de contato.
    */
-  whatsapp: '',
+  whatsapp: '5531971186432',
 
   /** Mensagem pré-preenchida ao abrir o WhatsApp. */
   whatsappMessage:
     'Olá! Vim pelo site da NEW WRLD e gostaria de conversar sobre um projeto.',
 
   /** E-mail comercial. Ex.: 'contato@newwrld.com.br' */
-  email: '',
+  email: 'suporte.newwrld@gmail.com',
 
   /** Telefone exibido (formatação livre). Ex.: '(11) 99999-9999' */
   phone: '',
@@ -131,8 +131,15 @@ export const contact: Contact = {
   /** Alcance do atendimento remoto. Ex.: 'Todo o Brasil' */
   locationRemote: 'Todo o Brasil',
 
-  /** Horário de atendimento. Ex.: 'Segunda a sexta, 9h às 18h' */
-  hours: '',
+  /**
+   * Horário de atendimento. Ex.: 'segunda a sexta, 9h às 18h'
+   *
+   * O texto é exibido DENTRO da frase "Atendimento: … ." abaixo do
+   * formulário, então comece em minúscula e não repita "Aberto de" —
+   * sairia "Atendimento: Aberto de segunda a sexta".
+   */
+  hours:
+    'segunda a sexta, 8h às 18h; fins de semana com horário marcado',
 };
 
 /**
@@ -141,10 +148,10 @@ export const contact: Contact = {
  * ───────────────────────────────────────────────────────────────────
  */
 export const social: Social = {
-  instagram: '', // ex.: 'https://instagram.com/newwrld'
-  linkedin: '', // ex.: 'https://linkedin.com/company/newwrld'
-  behance: '',
-  youtube: '',
+  instagram: 'https://instagram.com/newwrld.ofc',
+  linkedin: '', // ex.: 'https://linkedin.com/company/newwrld' — não existe ainda
+  behance: '', // sem consumidor no rodapé; ao preencher, veja Footer.tsx
+  youtube: '', // não existe ainda
 };
 
 /**

@@ -35,6 +35,10 @@ Thumbs.db
 .claude/
 .vercel/
 
+# Skills e agentes instalados pelo ambiente de desenvolvimento. Não são
+# código do site: aparecem na pasta do projeto, mas pertencem à máquina.
+.agents/
+
 # Segredos locais. O `vercel link` grava um VERCEL_OIDC_TOKEN em
 # .env.local — nada disso pode entrar no repositório.
 .env*

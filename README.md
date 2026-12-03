@@ -56,9 +56,11 @@ npm run dev          # ambiente local em http://localhost:5173
 
 ### 📄 [`src/config/site.ts`](src/config/site.ts)
 
-Os campos de contato estão **propositalmente vazios**. Nenhum telefone, e-mail,
-endereço ou perfil social foi inventado. A interface se adapta sozinha: o que
-não estiver preenchido é ocultado ou redirecionado para o formulário.
+WhatsApp, e-mail, horário e Instagram estão **preenchidos com os dados reais**.
+Os campos que seguem vazios — telefone fixo, LinkedIn, YouTube e Behance — estão
+assim porque a empresa não tem esses canais, não por falta de configuração: nada
+foi inventado. A interface se adapta sozinha: o que não estiver preenchido é
+ocultado ou redirecionado para o formulário.
 
 | Campo                | Exemplo                              | Efeito se ficar vazio                              |
 | -------------------- | ------------------------------------ | -------------------------------------------------- |
@@ -66,18 +68,21 @@ não estiver preenchido é ocultado ou redirecionado para o formulário.
 | `contact.whatsapp`   | `5511999999999` (só dígitos, com 55) | Botão flutuante leva ao formulário em vez do chat.  |
 | `contact.email`      | `contato@newwrld.com.br`             | O canal de e-mail some do contato e do rodapé.      |
 | `contact.phone`      | `(11) 99999-9999`                    | Exibido no card de WhatsApp quando preenchido.      |
-| `contact.hours`      | `Segunda a sexta, 9h às 18h`         | Linha de horário some do formulário.                |
+| `contact.hours`      | `segunda a sexta, 9h às 18h`         | Linha de horário some do formulário.                |
 | `social.instagram`   | `https://instagram.com/...`          | Ícone não é renderizado.                            |
 | `social.linkedin`    | `https://linkedin.com/company/...`   | Ícone não é renderizado.                            |
+| `social.behance`     | `https://behance.net/...`            | Sem efeito: falta a entrada em `Footer.tsx`.        |
 | `forms.endpoint`     | já preenchido (Web3Forms)            | **Formulário valida mas não envia** (aviso visível).|
 
 ### Antes de publicar
 
-- [ ] Preencher `contact` e `social` em `src/config/site.ts`.
+- [x] ~~Preencher `contact` e `social`~~ — WhatsApp, e-mail, horário e Instagram
+      estão no ar; os demais canais não existem.
 - [x] ~~Ativar o envio do formulário~~ — ligado no Web3Forms (próxima seção).
-- [ ] Trocar as URLs relativas do bloco `og:image` em `index.html` pelo domínio
-      real (alguns validadores de Open Graph exigem URL absoluta).
-- [ ] Descomentar a linha `Sitemap:` em `public/robots.txt` com o domínio real.
+- [x] ~~Trocar as URLs relativas do bloco `og:image`~~ — `og:image` e
+      `twitter:image` já apontam para a URL absoluta de `site.url`.
+- [x] ~~Descomentar a linha `Sitemap:` em `public/robots.txt`~~ — já aponta para
+      `https://new-wrld.vercel.app/sitemap.xml`.
 - [ ] Revisar `src/pages/Privacy.tsx` e `src/pages/Terms.tsx` com apoio jurídico.
 - [ ] Conferir se há depoimentos reais e autorizados antes de ligar
       `features.testimonialsPublished`.
@@ -484,13 +489,13 @@ Três regras ao mexer:
 
 | # | Limitação | Como resolver |
 | - | --------- | ------------- |
-| 1 | Dados de contato e redes sociais em branco. | Preencher `src/config/site.ts` |
-| 2 | Duas imagens do briefing não existiam; há substitutas no lugar. | Ver [Imagens](#imagens) |
-| 3 | Cinco dos dez projetos são conceitos (os de site, marca e loja). Os cinco de NFC são produtos reais. | Trocar os conceitos por trabalhos entregues |
-| 4 | Sem depoimentos reais. | Coletar, autorizar e publicar |
-| 5 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
-| 6 | Textos legais são modelo-base. | Revisar com apoio jurídico |
-| 7 | A prévia cobre seis segmentos fixos. Quem não se encaixa escolhe o mais próximo. | Acrescentar um segmento em `previewTemplates.ts` |
+| 1 | Duas imagens do briefing não existiam; há substitutas no lugar. | Ver [Imagens](#imagens) |
+| 2 | Cinco dos dez projetos são conceitos (os de site, marca e loja). Os cinco de NFC são produtos reais. | Trocar os conceitos por trabalhos entregues |
+| 3 | Sem depoimentos reais. | Coletar, autorizar e publicar |
+| 4 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
+| 5 | Textos legais são modelo-base. | Revisar com apoio jurídico |
+| 6 | A prévia cobre seis segmentos fixos. Quem não se encaixa escolhe o mais próximo. | Acrescentar um segmento em `previewTemplates.ts` |
+| 7 | O único canal sem endereço próprio é o e-mail: `suporte.newwrld@gmail.com` é Gmail, não um domínio da marca. | Registrar domínio próprio e migrar a caixa |
 
 ---
 
