@@ -15,7 +15,7 @@ oficial da marca.
 
 1. [Começando](#começando)
 2. [Configuração](#configuração) ← **comece por aqui**
-3. [Ativar o envio do formulário](#ativar-o-envio-do-formulário)
+3. [Envio do formulário](#envio-do-formulário)
 4. [Publicação](#publicação)
 5. [Estrutura do projeto](#estrutura-do-projeto)
 6. [Imagens](#imagens)
@@ -69,12 +69,12 @@ não estiver preenchido é ocultado ou redirecionado para o formulário.
 | `contact.hours`      | `Segunda a sexta, 9h às 18h`         | Linha de horário some do formulário.                |
 | `social.instagram`   | `https://instagram.com/...`          | Ícone não é renderizado.                            |
 | `social.linkedin`    | `https://linkedin.com/company/...`   | Ícone não é renderizado.                            |
-| `forms.endpoint`     | veja a seção abaixo                  | **Formulário valida mas não envia** (aviso visível).|
+| `forms.endpoint`     | já preenchido (Web3Forms)            | **Formulário valida mas não envia** (aviso visível).|
 
 ### Antes de publicar
 
-- [ ] Preencher `site.url`, `contact` e `social` em `src/config/site.ts`.
-- [ ] Ativar o envio do formulário (próxima seção).
+- [ ] Preencher `contact` e `social` em `src/config/site.ts`.
+- [x] ~~Ativar o envio do formulário~~ — ligado no Web3Forms (próxima seção).
 - [ ] Trocar as URLs relativas do bloco `og:image` em `index.html` pelo domínio
       real (alguns validadores de Open Graph exigem URL absoluta).
 - [ ] Descomentar a linha `Sitemap:` em `public/robots.txt` com o domínio real.
@@ -84,15 +84,24 @@ não estiver preenchido é ocultado ou redirecionado para o formulário.
 
 ---
 
-## Ativar o envio do formulário
+## Envio do formulário
 
-> ⚠️ **Estado atual: o formulário NÃO envia mensagens.**
-> Não existe back-end nem serviço de e-mail conectado. O formulário valida
-> todos os campos normalmente, mas, ao enviar, exibe um aviso explícito ao
-> visitante e oferece WhatsApp ou e-mail como alternativa (quando configurados).
-> Isso é intencional — melhor avisar do que simular um sucesso que não houve.
+> ✅ **Estado atual: o formulário envia, pelo Web3Forms.**
+> Não há back-end próprio: o POST sai do navegador do visitante direto para a
+> API do Web3Forms, que encaminha a mensagem por e-mail para a caixa vinculada
+> à `access_key`. A chave fica visível no JavaScript publicado — é assim que o
+> serviço foi desenhado, e ela só autoriza entregar mensagem naquela caixa.
+> Se começar a chegar spam, gere outra chave e troque em `src/config/site.ts`.
+>
+> Para mudar o e-mail que recebe: a caixa é definida no cadastro da chave, não
+> no código. Peça uma chave nova para o novo endereço.
+>
+> Esvaziar `forms.endpoint` desliga o envio. Aí o formulário volta a validar os
+> campos e, ao enviar, exibe um aviso explícito ao visitante oferecendo
+> WhatsApp ou e-mail (quando configurados) — melhor avisar do que simular um
+> sucesso que não houve.
 
-Para ligar o envio, escolha **um** serviço e preencha `forms` em
+Para trocar de serviço, escolha **um** e preencha `forms` em
 `src/config/site.ts`.
 
 ### Opção A — Formspree (mais simples, tem plano gratuito)
@@ -109,7 +118,7 @@ export const forms: Forms = {
 };
 ```
 
-### Opção B — Web3Forms (sem cadastro, só uma chave)
+### Opção B — Web3Forms (sem cadastro, só uma chave) — **em uso**
 
 1. Pegue a `access_key` em [web3forms.com](https://web3forms.com).
 2. Em `src/config/site.ts`:
@@ -149,8 +158,14 @@ O corpo enviado é:
 }
 ```
 
-Qualquer resposta HTTP 2xx é tratada como sucesso. Lembre de liberar CORS para
-o domínio do site.
+Mais os campos de `forms.extraFields` e, montados no `ContactForm`, os dois
+nomes reservados do Web3Forms que dependem do que o visitante digitou:
+`from_name` (nome de quem escreveu) e `replyto` (para quem o Responder aponta).
+
+É sucesso quando a resposta vem 2xx **e** o corpo não traz `success: false` —
+o Web3Forms às vezes recusa com HTTP 200. Serviço que não devolve esse campo
+vale pelo status. Em back-end próprio, lembre de liberar CORS para o domínio
+do site.
 
 ---
 
@@ -469,15 +484,13 @@ Três regras ao mexer:
 
 | # | Limitação | Como resolver |
 | - | --------- | ------------- |
-| 1 | **O formulário não envia.** Falta colar a `access_key` do Web3Forms. | [Ativar o envio](#ativar-o-envio-do-formulário) |
-| 2 | Dados de contato e redes sociais em branco. | Preencher `src/config/site.ts` |
-| 3 | Duas imagens do briefing não existiam; há substitutas no lugar. | Ver [Imagens](#imagens) |
-| 4 | Cinco dos dez projetos são conceitos (os de site, marca e loja). Os cinco de NFC são produtos reais. | Trocar os conceitos por trabalhos entregues |
-| 5 | Sem depoimentos reais. | Coletar, autorizar e publicar |
-| 6 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
-| 7 | Sem `sitemap.xml`. | Gerar após definir o domínio |
-| 8 | Textos legais são modelo-base. | Revisar com apoio jurídico |
-| 9 | A prévia cobre seis segmentos fixos. Quem não se encaixa escolhe o mais próximo. | Acrescentar um segmento em `previewTemplates.ts` |
+| 1 | Dados de contato e redes sociais em branco. | Preencher `src/config/site.ts` |
+| 2 | Duas imagens do briefing não existiam; há substitutas no lugar. | Ver [Imagens](#imagens) |
+| 3 | Cinco dos dez projetos são conceitos (os de site, marca e loja). Os cinco de NFC são produtos reais. | Trocar os conceitos por trabalhos entregues |
+| 4 | Sem depoimentos reais. | Coletar, autorizar e publicar |
+| 5 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
+| 6 | Textos legais são modelo-base. | Revisar com apoio jurídico |
+| 7 | A prévia cobre seis segmentos fixos. Quem não se encaixa escolhe o mais próximo. | Acrescentar um segmento em `previewTemplates.ts` |
 
 ---
 

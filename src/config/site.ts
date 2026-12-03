@@ -152,19 +152,23 @@ export const social: Social = {
  *  FORMULÁRIO DE CONTATO
  * ───────────────────────────────────────────────────────────────────
  *
- *  ⚠️  LIMITAÇÃO ATUAL: não há back-end nem serviço de envio
- *      integrado. Enquanto `endpoint` estiver vazio, o formulário
- *      valida os campos normalmente, mas NÃO envia nada: ele mostra
- *      um aviso explícito e oferece envio por WhatsApp ou e-mail
- *      (quando esses dados estiverem configurados acima).
+ *  ENVIO ATIVO via Web3Forms. O POST vai direto do navegador do
+ *  visitante para a API deles, que encaminha a mensagem por e-mail
+ *  para a caixa vinculada à `access_key`. Não há back-end próprio.
  *
- *  SERVIÇO ESCOLHIDO: Web3Forms. Para ativar o envio, são dois passos:
+ *  ⚠️  A `access_key` fica VISÍVEL no JavaScript publicado, e isso é
+ *      o esperado: o Web3Forms foi feito para sites sem servidor e a
+ *      chave só autoriza entregar mensagem na caixa dona dela —
+ *      ninguém lê mensagens antigas nem muda o destino com ela. O que
+ *      a chave exposta permite é spam direcionado; se isso começar,
+ *      gere outra chave em https://web3forms.com e troque aqui.
  *
- *    1. Pegue a access_key gratuita em https://web3forms.com
- *       (basta informar o e-mail que vai receber as mensagens; a chave
- *        chega na hora, sem criar conta).
- *    2. Abaixo: troque `endpoint` por 'https://api.web3forms.com/submit'
- *       e descomente a linha `access_key` em `extraFields`.
+ *  Para trocar o e-mail que recebe: a caixa é definida no cadastro da
+ *  chave, não aqui. Peça uma chave nova para o novo endereço.
+ *
+ *  Esvaziar `endpoint` desliga o envio: o formulário volta a validar
+ *  os campos e mostrar o aviso de integração pendente, com os canais
+ *  diretos (WhatsApp / e-mail) quando estiverem preenchidos acima.
  *
  *  Outras opções seguem documentadas no README.md, caso o serviço mude.
  */
@@ -173,14 +177,20 @@ export const forms: Forms = {
    * URL que recebe o POST do formulário. Vazio = envio desativado.
    * Web3Forms: 'https://api.web3forms.com/submit'
    */
-  endpoint: '',
+  endpoint: 'https://api.web3forms.com/submit',
 
   /** 'json' para APIs REST e Web3Forms | 'formdata' para Formspree/Getform. */
   encoding: 'json',
 
-  /** Campos extras enviados junto com os dados do formulário. */
+  /**
+   * Campos extras enviados junto com os dados do formulário.
+   * `access_key` e `subject` são nomes reservados do Web3Forms —
+   * não renomeie. Os demais campos reservados (`from_name` e
+   * `replyto`) dependem do que o visitante digitou e por isso são
+   * montados no ContactForm, não aqui.
+   */
   extraFields: {
-    // access_key: 'COLE-AQUI-A-CHAVE-DO-WEB3FORMS',
+    access_key: 'fec75b57-6cf8-434d-9820-6f0c80feb1c5',
     subject: 'Novo contato pelo site NEW WRLD',
   },
 };

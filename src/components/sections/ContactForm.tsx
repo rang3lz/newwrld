@@ -196,6 +196,13 @@ export function ContactForm() {
     try {
       const payload = {
         ...forms.extraFields,
+        /* `from_name` e `replyto` são nomes reservados do Web3Forms:
+           fazem o e-mail chegar com o nome de quem escreveu e com o
+           Responder apontando para o visitante, em vez da caixa do
+           próprio serviço. Sem o segundo, responder pelo cliente de
+           e-mail não alcança ninguém. */
+        from_name: values.name,
+        replyto: values.email,
         nome: values.name,
         empresa: values.company,
         whatsapp: values.phone,
@@ -221,6 +228,16 @@ export function ContactForm() {
       });
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      /* O Web3Forms responde `{ success: boolean }`. Chave revogada ou
+         cota estourada chega como 4xx, mas a recusa também pode vir
+         com 200 e `success: false` — aí o status HTTP sozinho mentiria
+         que deu certo. Serviço sem esse campo, ou sem corpo JSON, vira
+         `null` e segue valendo pelo status. */
+      const body: { success?: boolean } | null = await response
+        .json()
+        .catch(() => null);
+      if (body?.success === false) throw new Error('Envio recusado.');
 
       setStatus('sent');
       setValues(EMPTY);
