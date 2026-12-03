@@ -79,6 +79,27 @@ const NFC_ART = [
   },
 ];
 
+/**
+ * As artes dos projetos CONCEITUAIS vêm como cartões inteiros: já
+ * trazem o selo "Conceito", a categoria, o título, o resumo e o botão
+ * "Ver detalhes" gravados. O card do site desenha tudo isso de novo,
+ * então aproveitamos só a ilustração do topo — o mockup de navegador,
+ * celular ou brandboard. Daí existir apenas a capa aqui, sem a versão
+ * inteira que as peças NFC têm.
+ */
+const CONCEPT_ART = [
+  {
+    slug: 'site-institucional',
+    product: { l: 0.1, t: 0.135, w: 0.79, h: 0.43 },
+  },
+  { slug: 'loja-virtual', product: { l: 0.17, t: 0.085, w: 0.66, h: 0.54 } },
+  {
+    slug: 'identidade-visual',
+    product: { l: 0.08, t: 0.135, w: 0.85, h: 0.44 },
+  },
+  { slug: 'landing-page', product: { l: 0.11, t: 0.145, w: 0.8, h: 0.43 } },
+];
+
 /** @type {{from:string,to:string,width?:number,quality?:number,dir?:string}[]} */
 const JOBS = [
   // ── Imagens de cena (fotográficas) ───────────────────────────────
@@ -153,6 +174,14 @@ const JOBS = [
       hide: art.hide,
     },
   ]),
+
+  /* ── Capas dos projetos conceituais ──────────────────────────── */
+  ...CONCEPT_ART.map((art) => ({
+    from: `conceito-${art.slug}.webp`,
+    to: `conceito-cover-${art.slug}.webp`,
+    quality: 82,
+    compose: art.product,
+  })),
 ];
 
 /**

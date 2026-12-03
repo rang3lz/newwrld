@@ -439,6 +439,7 @@
   }
 }
 
+
 @layer utilities {
   .animate-gradient-pan {
     background-size: 200% 100%;

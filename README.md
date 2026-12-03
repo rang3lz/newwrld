@@ -286,7 +286,23 @@ npm run images
 | Lâmpada vertical com chama          | `lampada-chama-vertical.webp`     | Seção Sobre nós       |
 | Lockup NEW WRLD                     | `logo-lockup.webp`                | Cabeçalho e rodapé    |
 | Símbolo isolado da lâmpada          | `simbolo-lampada.webp`            | Favicon, preloader, detalhes |
+| 5 artes de produto NFC (`nfc-*`)    | `nfc-art-*` e `nfc-cover-*`       | Galeria NFC e capas do portfólio |
+| 4 artes de conceito (`conceito-*`)  | `conceito-cover-*`                | Capas do portfólio    |
 | —                                   | `public/og-image.jpg`             | Compartilhamento em redes |
+
+### As capas do portfólio são compostas, não recortadas
+
+As artes chegam como peças verticais 4:5 com texto gravado — título, e nas de
+conceito também selo, descrição e botão. Um recorte 16:11 direto ou pegaria
+esse texto (que o card desenha de novo, em cima) ou fecharia tanto que a peça
+sumiria. Então `composeNfcCover` em `scripts/optimize-images.mjs` **monta** a
+capa: recorta só o produto pelo retângulo `product`, e o assenta sobre a
+própria arte desfocada e escurecida, com as bordas esmaecidas.
+
+Para ajustar o enquadramento de uma capa, mexa no `product` da peça em
+`NFC_ART` ou `CONCEPT_ART` — são frações da imagem, não pixels, então
+sobrevivem a uma reexportação em outra resolução. Onde texto e produto se
+sobrepõem, `hide` dissolve a faixa de texto antes do recorte.
 
 ### Duas observações importantes
 
@@ -348,19 +364,25 @@ usam `clamp()` — não há breakpoints de tamanho de fonte espalhados pelo cód
 
 ## Conteúdo editável
 
-### Projetos do portfólio — são conceitos
+### Projetos do portfólio — dois tipos, declarados
 
-Os oito itens de `src/data/projects.ts` são **peças demonstrativas**, criadas
-para mostrar linguagem visual e escopo. Estão rotulados como "Conceito" na
-interface, e o aviso aparece tanto no topo da seção quanto no detalhe de cada
-projeto. **Nenhum cliente, contrato ou resultado real é citado.**
+Os dez itens de `src/data/projects.ts` se dividem pelo campo `concept`:
 
-As capas são composições em CSS geradas pelo componente `ProjectMockup` — não
-são fotos de banco de imagens nem capturas de trabalhos entregues.
+- **`concept: false`** — os cinco produtos **NFC**, reais, da própria NEW WRLD,
+  com a arte oficial de cada peça. Sem selo: não há nada de hipotético neles.
+- **`concept: true`** — site, identidade, loja, landing e reposicionamento.
+  São **peças demonstrativas** de linguagem visual e escopo, com selo
+  "Conceito" no card e aviso no modal. **Nenhum cliente, contrato ou resultado
+  real é citado.** Os nomes descrevem o tipo de trabalho em vez de inventar uma
+  marca fictícia, que dava a impressão errada de ser um cliente.
 
-Ao substituir por projetos reais: edite `src/data/projects.ts`, troque o
-`ProjectMockup` por um `<img>` com a captura, e remova o selo "Conceito" em
-`src/components/sections/Projects.tsx` e `ProjectDialog.tsx`.
+Nove dos dez cards usam imagem (`image`). O décimo, "Reposicionamento de
+marca", ainda não tem arte e cai na composição em CSS do componente
+`ProjectMockup` — que é o comportamento automático quando `image` está ausente.
+
+Ao promover um conceito a trabalho entregue: troque `concept` para `false`,
+atualize `name`, `summary` e `scope`, e aponte `image` para a captura real.
+O selo e o aviso somem sozinhos.
 
 ### Depoimentos — estrutura em demonstração
 
@@ -385,10 +407,11 @@ prazos nem garantias** — esses pontos dependem de cada projeto.
 
 | # | Limitação | Como resolver |
 | - | --------- | ------------- |
-| 1 | **O formulário não envia.** Sem back-end ou serviço de e-mail conectado. | [Ativar o envio](#ativar-o-envio-do-formulário) |
+| 1 | **O formulário não envia.** Falta colar a `access_key` do Web3Forms. | [Ativar o envio](#ativar-o-envio-do-formulário) |
 | 2 | Dados de contato e redes sociais em branco. | Preencher `src/config/site.ts` |
 | 3 | Duas imagens do briefing não existiam; há substitutas no lugar. | Ver [Imagens](#imagens) |
-| 4 | Projetos do portfólio são conceituais. | Trocar por trabalhos reais |
+| 4 | Cinco dos dez projetos são conceitos (os de site, marca e loja). Os cinco de NFC são produtos reais. | Trocar os conceitos por trabalhos entregues |
+| 4b | "Reposicionamento de marca" é o único card ainda sem arte: usa a capa gerada em CSS. | Produzir a arte e acrescentar `image` em `projects.ts` |
 | 5 | Sem depoimentos reais. | Coletar, autorizar e publicar |
 | 6 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
 | 7 | Sem `sitemap.xml`. | Gerar após definir o domínio |

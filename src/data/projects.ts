@@ -1,3 +1,7 @@
+import coverIdentidade from '@/assets/images/conceito-cover-identidade-visual.webp';
+import coverLanding from '@/assets/images/conceito-cover-landing-page.webp';
+import coverLoja from '@/assets/images/conceito-cover-loja-virtual.webp';
+import coverSite from '@/assets/images/conceito-cover-site-institucional.webp';
 import coverCardapio from '@/assets/images/nfc-cover-cardapio-digital.webp';
 import coverCartao from '@/assets/images/nfc-cover-cartao-visita.webp';
 import coverGoogle from '@/assets/images/nfc-cover-placa-google.webp';
@@ -71,6 +75,8 @@ export const projects: Project[] = [
       'Conceito de site institucional com narrativa em rolagem e foco em captação de contatos.',
     scope: ['UI/UX', 'Front-end', 'SEO técnico'],
     concept: true,
+    image: coverSite,
+    alt: 'Mockup de um site institucional aberto no navegador, com chamada principal, botões de contato e três destaques de serviço.',
     mockup: 'browser',
     hue: 220,
   },
@@ -95,6 +101,8 @@ export const projects: Project[] = [
       'Estudo de marca completo: símbolo, malha tipográfica e sistema de aplicações.',
     scope: ['Marca', 'Sistema visual', 'Papelaria'],
     concept: true,
+    image: coverIdentidade,
+    alt: 'Painel de identidade visual: símbolo da marca, paleta de cores, amostra tipográfica, cartão impresso e aplicação em tela.',
     mockup: 'brand',
     hue: 212,
   },
@@ -119,6 +127,8 @@ export const projects: Project[] = [
       'Conceito de loja com vitrine editorial, filtros rápidos e checkout reduzido a três etapas.',
     scope: ['Vitrine', 'Checkout', 'Integrações'],
     concept: true,
+    image: coverLoja,
+    alt: 'Celular exibindo uma loja virtual com vitrine de produtos, filtros por categoria e checkout em três etapas.',
     mockup: 'phone',
     hue: 228,
   },
@@ -143,6 +153,8 @@ export const projects: Project[] = [
       'Página construída em torno de uma única ação, com prova visual e formulário curto.',
     scope: ['Copywriting', 'UI', 'Conversão'],
     concept: true,
+    image: coverLanding,
+    alt: 'Mockup de landing page de campanha, com formulário curto de nome e e-mail e três blocos de benefício.',
     mockup: 'browser',
     hue: 208,
   },
