@@ -11,7 +11,10 @@
     "lint": "tsc -b --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/*.mjs\" \"*.{json,html,ts}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "wallet": "node --env-file-if-exists=.env.local scripts/build-wallet-pass.mjs",
+    "wallet:preview": "node scripts/build-wallet-pass.mjs --preview",
+    "wallet:csr": "node scripts/wallet-csr.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.12",
@@ -26,6 +29,7 @@
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.2",
+    "node-forge": "^1.4.4",
     "prettier": "^3.10.1",
     "sharp": "^0.34.3",
     "tailwindcss": "^4.1.13",

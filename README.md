@@ -312,6 +312,27 @@ Para trocar um atendente, edite `attendants` em `src/config/links.ts`: nome,
 primeiro nome (usado no cumprimento da mensagem automática do WhatsApp),
 número só com dígitos e a versão formatada que aparece no cartão.
 
+### O cartão da Apple Wallet
+
+`wallet/` gera o cartão digital que fica na carteira do iPhone — formato
+`storeCard` (o mesmo dos cartões de fidelidade), com QR Code apontando para
+`/links`. Não é parte do site: é um arquivo `.pkpass` gerado por script.
+
+```bash
+npm run wallet:preview   # prévia em PNG, sem precisar de certificado
+npm run wallet:csr       # chave + pedido de certificado para a Apple
+npm run wallet           # gera, assina e empacota o .pkpass
+```
+
+Conteúdo em [`wallet/pass.config.mjs`](wallet/pass.config.mjs); os dados da
+empresa continuam vindo de `src/config/site.ts`, sem repetição. Instalar no
+iPhone exige certificado do Apple Developer Program (US$ 99/ano) — o passo a
+passo completo está em [`wallet/README.md`](wallet/README.md).
+
+Para distribuir pelo site, basta copiar o `.pkpass` para `public/`: o
+`vercel.json` já serve essa extensão com `application/vnd.apple.pkpass`, que
+é o que faz o Safari abrir a tela "Adicionar à Carteira".
+
 ---
 
 ## Imagens

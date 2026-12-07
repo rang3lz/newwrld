@@ -42,3 +42,11 @@ Thumbs.db
 # Segredos locais. O `vercel link` grava um VERCEL_OIDC_TOKEN em
 # .env.local — nada disso pode entrar no repositório.
 .env*
+
+# Cartão da Apple Wallet. A chave privada e o certificado do Pass Type
+# ID valem como a assinatura da empresa: quem os tiver emite cartões em
+# nome da NEW WRLD. O que o gerador produz (wallet/build/) é derivado e
+# se refaz com `npm run wallet`.
+wallet/certificates/*
+!wallet/certificates/README.md
+wallet/build/
