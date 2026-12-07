@@ -255,7 +255,9 @@ location / {
 ├─ scripts/
 │  └─ optimize-images.mjs      Pipeline WebP + favicons + Open Graph
 └─ src/
-   ├─ config/site.ts           ⭐ Contatos, redes, integrações, navegação
+   ├─ config/
+   │  ├─ site.ts               ⭐ Contatos, redes, integrações, navegação
+   │  └─ links.ts              ⭐ Botões da página /links (link da bio)
    ├─ data/
    │  ├─ solutions.ts          As 8 soluções e o desenho do bento grid
    │  ├─ projects.ts           Projetos conceituais do portfólio
@@ -270,8 +272,9 @@ location / {
    ├─ components/
    │  ├─ ui/                   Primitivas: Button, Container, GlowCard…
    │  ├─ layout/               Header, Footer, Preloader, Embers, FAB
+   │  ├─ links/                Cartões e cenário da página /links
    │  └─ sections/             Uma seção da home por arquivo
-   ├─ pages/                   Home, Privacy, Terms, NotFound
+   ├─ pages/                   Home, Links, Privacy, Terms, NotFound
    ├─ App.tsx                  Rotas e camadas globais
    └─ main.tsx                 Ponto de entrada
 ```
@@ -289,6 +292,25 @@ location / {
 | Etapas do método / diferenciais  | `src/data/content.ts`                 |
 | Cores, fontes, espaçamentos      | `src/styles/index.css` (bloco `@theme`) |
 | Itens do menu                    | `src/config/site.ts` → `navigation`   |
+| Botões da página `/links`        | `src/config/links.ts`                 |
+
+### A página `/links` — o link da bio do Instagram
+
+`/links` é a alternativa própria ao Linktree: o visitante chega do Instagram,
+escolhe um canal e sai em um toque. Três coisas importam ao mexer nela:
+
+- **Ela não usa a moldura do site.** Em `App.tsx`, a bandeira `chrome` omite
+  cabeçalho, rodapé, preloader, barra de progresso e botão flutuante nessa
+  rota. Só as brasas de fundo (`Embers`) continuam, porque são as partículas
+  do cenário dela. Nenhuma página do site institucional foi alterada por isso.
+- **Todo o conteúdo vem de `src/config/links.ts`** — atendentes, números,
+  perfil e a ordem dos botões. Não há telefone escrito dentro de componente.
+- **Campo vazio não vira link quebrado.** Sem número, o botão é renderizado
+  desativado, com "Em breve", fora da ordem de tabulação.
+
+Para trocar um atendente, edite `attendants` em `src/config/links.ts`: nome,
+primeiro nome (usado no cumprimento da mensagem automática do WhatsApp),
+número só com dígitos e a versão formatada que aparece no cartão.
 
 ---
 

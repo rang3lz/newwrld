@@ -16,6 +16,7 @@ import Home from '@/pages/Home';
 const Privacy = lazy(() => import('@/pages/Privacy'));
 const Terms = lazy(() => import('@/pages/Terms'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
+const Links = lazy(() => import('@/pages/Links'));
 
 /**
  * Restaura a posição de rolagem entre rotas e resolve âncoras
@@ -57,30 +58,45 @@ export default function App() {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
 
+  /**
+   * `/links` é a página do link da bio do Instagram: uma porta de
+   * entrada, não uma página do site. Ela traz o próprio layout e
+   * dispensa a moldura institucional — cabeçalho, rodapé, preloader,
+   * barra de progresso e botão flutuante. Só as brasas do fundo
+   * continuam, porque são as "partículas luminosas" do cenário dela.
+   *
+   * Nada do site muda por causa disto: a bandeira apenas OMITE
+   * componentes numa rota nova.
+   */
+  const chrome = pathname !== '/links';
+
   return (
     <>
-      {features.preloader && <Preloader />}
-      <ScrollProgress />
+      {chrome && features.preloader && <Preloader />}
+      {chrome && <ScrollProgress />}
       {features.particles && <Embers />}
 
       {/* Atalho de teclado obrigatório para navegação por teclado */}
-      <a
-        href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4
-                   focus:z-100 focus:rounded-full focus:bg-electric
-                   focus:px-5 focus:py-3 focus:text-sm focus:font-medium
-                   focus:text-white"
-      >
-        Pular para o conteúdo
-      </a>
+      {chrome && (
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4
+                     focus:z-100 focus:rounded-full focus:bg-electric
+                     focus:px-5 focus:py-3 focus:text-sm focus:font-medium
+                     focus:text-white"
+        >
+          Pular para o conteúdo
+        </a>
+      )}
 
       <ScrollManager />
-      <Header />
+      {chrome && <Header />}
 
       <main id="conteudo">
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/links" element={<Links />} />
             <Route path="/politica-de-privacidade" element={<Privacy />} />
             <Route path="/termos-de-uso" element={<Terms />} />
             <Route path="*" element={<NotFound />} />
@@ -88,7 +104,7 @@ export default function App() {
         </Suspense>
       </main>
 
-      <Footer />
+      {chrome && <Footer />}
       {isHome && <WhatsAppFab />}
     </>
   );
