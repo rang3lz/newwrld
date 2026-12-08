@@ -8,4 +8,4 @@ Disallow: /termos-de-uso
 # precisa poder visitar para enxergar o redirecionamento e tirar as
 # páginas antigas do índice sozinho.
 
-Sitemap: https://new-wrld.vercel.app/sitemap.xml
+Sitemap: https://newwrld.com.br/sitemap.xml

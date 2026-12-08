@@ -70,18 +70,18 @@ export const site: Site = {
    * URL final de publicação (sem barra no fim).
    * Usada em canonical, Open Graph, sitemap e JSON-LD.
    *
-   * Hoje aponta para o domínio do Vercel. `newwrld.vercel.app` sem o
-   * hífen pertence a OUTRA conta e nunca estará disponível — por isso
-   * o endereço é `new-wrld`. O antigo `newwrld-sigma.vercel.app`, que
-   * o Vercel havia gerado sozinho, segue no projeto redirecionando
-   * para cá com 308.
+   * Desde 8/12/2026 aponta para o domínio próprio, registrado na
+   * Hostinger e ligado ao projeto do Vercel. O endereço do Vercel
+   * (`new-wrld.vercel.app`) continua no projeto e responde, mas é
+   * só reserva: nada no site deve divulgá-lo. `newwrld.vercel.app`
+   * sem o hífen pertence a OUTRA conta e nunca estará disponível.
    *
-   * Ao registrar um domínio próprio, troque AQUI e nos cinco lugares
+   * Ao trocar de domínio de novo, mude AQUI e nos cinco lugares
    * que repetem a URL por serem estáticos: `og:url`, `og:image` e
    * `twitter:image` em index.html, o bloco JSON-LD no mesmo arquivo,
    * e `public/sitemap.xml` + a linha `Sitemap:` de `public/robots.txt`.
    */
-  url: 'https://new-wrld.vercel.app',
+  url: 'https://newwrld.com.br',
 
   /** Idioma e região ---------------------------------------------- */
   locale: 'pt_BR',

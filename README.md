@@ -82,7 +82,7 @@ ocultado ou redirecionado para o formulário.
 - [x] ~~Trocar as URLs relativas do bloco `og:image`~~ — `og:image` e
       `twitter:image` já apontam para a URL absoluta de `site.url`.
 - [x] ~~Descomentar a linha `Sitemap:` em `public/robots.txt`~~ — já aponta para
-      `https://new-wrld.vercel.app/sitemap.xml`.
+      `https://newwrld.com.br/sitemap.xml`.
 - [ ] Revisar `src/pages/Privacy.tsx` e `src/pages/Terms.tsx` com apoio jurídico.
 - [ ] Conferir se há depoimentos reais e autorizados antes de ligar
       `features.testimonialsPublished`.

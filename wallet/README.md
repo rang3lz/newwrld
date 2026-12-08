@@ -118,7 +118,7 @@ cp wallet/build/new-wrld.pkpass public/cartao.pkpass
 Publique. O `vercel.json` já envia `.pkpass` com o cabeçalho
 `application/vnd.apple.pkpass`, que é o que faz o Safari abrir a tela da
 Carteira em vez de baixar um arquivo solto. O endereço fica
-`new-wrld.vercel.app/cartao.pkpass`.
+`newwrld.com.br/cartao.pkpass`.
 
 > No Android o arquivo não abre: a Carteira do Google usa outro formato.
 > Se o cartão for virar produto, vale deixar o botão do site checando o
