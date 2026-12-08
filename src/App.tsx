@@ -17,7 +17,14 @@ const Privacy = lazy(() => import('@/pages/Privacy'));
 const Terms = lazy(() => import('@/pages/Terms'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const Links = lazy(() => import('@/pages/Links'));
-const Prompts = lazy(() => import('@/pages/Prompts'));
+
+/* NEW WRLD LAB — área irmã, com moldura própria. Carrega em pedaços
+   separados: quem chega pela home não baixa a biblioteca, e quem
+   chega pela biblioteca não baixa o painel administrativo. */
+const LabLayout = lazy(() => import('@/pages/lab/LabLayout'));
+const Biblioteca = lazy(() => import('@/pages/lab/Biblioteca'));
+const PaginaPrompt = lazy(() => import('@/pages/lab/PaginaPrompt'));
+const Admin = lazy(() => import('@/pages/lab/Admin'));
 
 /**
  * Restaura a posição de rolagem entre rotas e resolve âncoras
@@ -60,19 +67,21 @@ export default function App() {
   const isHome = pathname === '/';
 
   /**
-   * Duas rotas vivem FORA da moldura institucional — cabeçalho,
+   * Duas áreas vivem FORA da moldura institucional — cabeçalho,
    * rodapé, preloader, barra de progresso e botão flutuante. Só as
    * brasas do fundo continuam, porque são as "partículas luminosas"
    * do cenário delas.
    *
-   *   `/links`    porta de entrada do Instagram, não página do site;
-   *   `/prompts`  bancada de trabalho interna das artes do Instagram.
+   *   `/links`     porta de entrada do Instagram, não página do site;
+   *   `/prompts…`  o NEW WRLD LAB, que tem cabeçalho e rodapé
+   *                próprios — a navegação dele é independente da do
+   *                site institucional, e as duas molduras empilhadas
+   *                dariam dois menus na mesma tela.
    *
    * Nada do site muda por causa disto: a bandeira apenas OMITE
    * componentes em rotas que não são do site.
    */
-  const semChrome = ['/links', '/prompts'];
-  const chrome = !semChrome.includes(pathname);
+  const chrome = pathname !== '/links' && !pathname.startsWith('/prompts');
 
   return (
     <>
@@ -101,7 +110,16 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/links" element={<Links />} />
-            <Route path="/prompts" element={<Prompts />} />
+
+            {/* O painel vem ANTES do layout público para que
+                /prompts/admin não seja lido como o código de um
+                prompt pela rota dinâmica abaixo. */}
+            <Route path="/prompts/admin" element={<Admin />} />
+            <Route path="/prompts" element={<LabLayout />}>
+              <Route index element={<Biblioteca />} />
+              <Route path=":codigo" element={<PaginaPrompt />} />
+            </Route>
+
             <Route path="/politica-de-privacidade" element={<Privacy />} />
             <Route path="/termos-de-uso" element={<Terms />} />
             <Route path="*" element={<NotFound />} />

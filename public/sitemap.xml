@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Entram aqui a home e a página de links (/links), usada no link da
-  bio do Instagram — ela é pública e indexável.
+  Entram aqui a home, a página de links (/links), usada no link da
+  bio do Instagram, e a biblioteca do NEW WRLD LAB (/prompts) — as
+  três são públicas e indexáveis.
+
+  As páginas de cada prompt (/prompts/nw001…) NÃO são listadas: elas
+  nascem e saem pelo painel administrativo, e um sitemap estático
+  ficaria desatualizado a cada publicação, apontando para código que
+  já foi despublicado. O Google chega a elas pelos links da
+  biblioteca, que é o caminho que se mantém correto sozinho.
+
+  O painel (/prompts/admin) é `noindex` e está barrado no robots.txt.
 
   As páginas legais (/politica-de-privacidade e /termos-de-uso) são
   marcadas com `noindex` pelo useDocumentHead e bloqueadas no
@@ -21,5 +30,10 @@
     <loc>https://new-wrld.vercel.app/links</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://new-wrld.vercel.app/prompts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

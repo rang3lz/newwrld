@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /politica-de-privacidade
 Disallow: /termos-de-uso
-Disallow: /prompts
+
+# O painel do NEW WRLD LAB. A biblioteca (/prompts) é pública e deve
+# ser indexada; só a ferramenta de cadastro fica fora do buscador.
+Disallow: /prompts/admin
 
 Sitemap: https://new-wrld.vercel.app/sitemap.xml

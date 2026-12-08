@@ -252,29 +252,38 @@ location / {
 .
 ├─ Imagens/                    Arquivos originais da marca (fonte da verdade)
 ├─ public/                     Servido como está: favicons, robots, manifest
+├─ supabase/
+│  └─ schema.sql               Tabela, políticas e balde do NEW WRLD LAB
 ├─ scripts/
 │  └─ optimize-images.mjs      Pipeline WebP + favicons + Open Graph
 └─ src/
    ├─ config/
    │  ├─ site.ts               ⭐ Contatos, redes, integrações, navegação
-   │  └─ links.ts              ⭐ Botões da página /links (link da bio)
+   │  ├─ links.ts              ⭐ Botões da página /links (link da bio)
+   │  └─ lab.ts                ⭐ Textos e menu do NEW WRLD LAB
    ├─ data/
    │  ├─ solutions.ts          As 8 soluções e o desenho do bento grid
    │  ├─ projects.ts           Projetos conceituais do portfólio
    │  ├─ previewTemplates.ts   Textos da prévia instantânea (#previa)
+   │  ├─ labSeed.ts            Acervo inicial do LAB e rede de segurança
    │  └─ content.ts            Pilares, método, diferenciais, FAQ
    ├─ assets/
    │  ├─ images/               WebP gerados pelo pipeline
    │  └─ lqip.json             Miniaturas embutidas para carregamento suave
    ├─ styles/index.css         Tokens, utilitários e animações da marca
-   ├─ lib/                     Helpers puros (cn, máscaras, scroll, motion)
+   ├─ lib/
+   │  ├─ lab/                  Dados do LAB: leitura, escrita, categorias
+   │  └─ …                     Helpers puros (cn, máscaras, scroll, motion)
    ├─ hooks/                   Movimento reduzido, seção ativa, spotlight…
    ├─ components/
    │  ├─ ui/                   Primitivas: Button, Container, GlowCard…
    │  ├─ layout/               Header, Footer, Preloader, Embers, FAB
    │  ├─ links/                Cartões e cenário da página /links
+   │  ├─ lab/                  Cabeçalho, cards e painel do NEW WRLD LAB
    │  └─ sections/             Uma seção da home por arquivo
-   ├─ pages/                   Home, Links, Privacy, Terms, NotFound
+   ├─ pages/
+   │  ├─ lab/                  Biblioteca, página de prompt e painel
+   │  └─ …                     Home, Links, Privacy, Terms, NotFound
    ├─ App.tsx                  Rotas e camadas globais
    └─ main.tsx                 Ponto de entrada
 ```
@@ -293,6 +302,52 @@ location / {
 | Cores, fontes, espaçamentos      | `src/styles/index.css` (bloco `@theme`) |
 | Itens do menu                    | `src/config/site.ts` → `navigation`   |
 | Botões da página `/links`        | `src/config/links.ts`                 |
+| Textos do NEW WRLD LAB           | `src/config/lab.ts`                   |
+| Prompts do LAB                   | o painel em `/prompts/admin` (não o código) |
+
+### O NEW WRLD LAB — a biblioteca de prompts (`/prompts`)
+
+Área irmã do site, com cabeçalho, menu e rodapé próprios. O seguidor vê um
+código na legenda do carrossel (`NW001`), chega aqui e copia o comando — sem
+cadastro, sem DM. Rotas:
+
+| Rota               | O que é                                        |
+| ------------------ | ---------------------------------------------- |
+| `/prompts`         | a biblioteca pública, com busca e categorias   |
+| `/prompts/nw001`   | a página de um prompt, com endereço próprio    |
+| `/prompts/admin`   | o painel de cadastro, protegido por senha      |
+
+Três coisas importam ao mexer nela:
+
+- **Prompt não se cadastra no código.** O conteúdo vive no Supabase e entra
+  pelo painel; publicar lá aparece aqui sem novo _deploy_. O que está em
+  `src/data/labSeed.ts` é só a base inicial e a rede de segurança — ver abaixo.
+- **Categoria não existe como lista.** Cada prompt carrega o rótulo que o
+  cadastro escreveu, e as abas são o conjunto desses rótulos: cadastrar numa
+  categoria nova cria a aba, despublicar o último prompt dela apaga a aba.
+  Grafias que só diferem em caixa, espaço ou acento contam como a mesma.
+- **O código é permanente.** `NW001` é gerado por uma sequência do banco, não
+  se edita e não se reaproveita depois de uma exclusão — a legenda de um post
+  já publicado continua valendo.
+
+#### Ligar o banco de dados
+
+Sem Supabase, a biblioteca funciona em modo de reserva: serve os seis prompts
+de `src/data/labSeed.ts` e o painel mostra o que falta configurar. Para ligar:
+
+1. crie um projeto em [supabase.com](https://supabase.com) e rode
+   [`supabase/schema.sql`](supabase/schema.sql) inteiro no SQL Editor dele —
+   o arquivo cria a tabela, as políticas de segurança, o balde de imagens e,
+   opcionalmente, importa os seis prompts iniciais;
+2. em **Authentication → Users**, crie o usuário que vai entrar no painel;
+3. em **Settings → API**, copie _Project URL_ e a chave _anon public_;
+4. na Vercel, defina `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e publique
+   de novo (variável de ambiente só entra no pacote em um _build_ novo).
+
+A chave _anon_ fica visível no JavaScript publicado, e isso é o previsto: quem
+decide o que cada pedido pode fazer é a política de linha (RLS) do banco.
+A chave **`service_role` nunca entra no front-end** — ela ignora a RLS e vale
+como a senha do banco inteiro.
 
 ### A página `/links` — o link da bio do Instagram
 
@@ -539,6 +594,8 @@ Três regras ao mexer:
 | 5 | Textos legais são modelo-base. | Revisar com apoio jurídico |
 | 6 | A prévia cobre seis segmentos fixos. Quem não se encaixa escolhe o mais próximo. | Acrescentar um segmento em `previewTemplates.ts` |
 | 7 | O único canal sem endereço próprio é o e-mail: `suporte.newwrld@gmail.com` é Gmail, não um domínio da marca. | Registrar domínio próprio e migrar a caixa |
+| 8 | A prévia de compartilhamento de um prompt (`/prompts/nw001`) usa a imagem padrão do site no WhatsApp, no Facebook e no LinkedIn. Esses robôs leem o HTML cru, antes de o React rodar; só o Google executa o JavaScript e enxerga a capa do prompt. | Renderizar no servidor ou pré-gerar o HTML de cada prompt |
+| 9 | Quem abrir `/prompts/nw001` direto baixa o acervo inteiro para mostrar um prompt. Com algumas dezenas é irrelevante; com centenas, deixa de ser. | Paginar a biblioteca e buscar o prompt avulso pelo código |
 
 ---
 

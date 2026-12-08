@@ -8,6 +8,17 @@ type Options = {
   noindex?: boolean;
   /** Caminho canônico; por padrão, o caminho atual. */
   path?: string;
+  /**
+   * Imagem de compartilhamento desta rota (URL absoluta).
+   *
+   * ⚠️  Vale para o Google, que executa JavaScript, e para quem abre
+   *     o link. NÃO vale para o robô do WhatsApp, do Facebook ou do
+   *     LinkedIn: eles leem o HTML cru, antes de o React rodar, e
+   *     por isso enxergam sempre a imagem padrão do index.html. Dar
+   *     prévia própria a cada rota exigiria renderizar no servidor
+   *     ou pré-gerar o HTML de cada página.
+   */
+  image?: string;
 };
 
 function setMeta(
@@ -32,7 +43,13 @@ function setMeta(
  * não vale o peso de uma biblioteca de head. As tags base vivem no
  * index.html — aqui só sobrescrevemos o que muda entre rotas.
  */
-export function useDocumentHead({ title, description, noindex, path }: Options) {
+export function useDocumentHead({
+  title,
+  description,
+  noindex,
+  path,
+  image,
+}: Options) {
   useEffect(() => {
     const previousTitle = document.title;
     document.title = title;
@@ -48,6 +65,11 @@ export function useDocumentHead({ title, description, noindex, path }: Options) 
     }
     setMeta('meta[property="og:title"]', 'property', 'og:title', title);
 
+    if (image) {
+      setMeta('meta[property="og:image"]', 'property', 'og:image', image);
+      setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
+    }
+
     const href = absoluteUrl(path ?? window.location.pathname);
     let canonical = document.head.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]',
@@ -58,6 +80,7 @@ export function useDocumentHead({ title, description, noindex, path }: Options) 
       document.head.appendChild(canonical);
     }
     canonical.href = href;
+    setMeta('meta[property="og:url"]', 'property', 'og:url', href);
 
     let robots =
       document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
@@ -75,5 +98,5 @@ export function useDocumentHead({ title, description, noindex, path }: Options) 
     return () => {
       document.title = previousTitle;
     };
-  }, [title, description, noindex, path]);
+  }, [title, description, noindex, path, image]);
 }

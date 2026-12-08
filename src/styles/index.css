@@ -474,6 +474,18 @@
   }
 }
 
+/* Entrada do aviso de confirmação do LAB.
+   O estado de REPOUSO é o visível, e a animação só parte de baixo
+   para cima: se ela não rodar — aba em segundo plano, movimento
+   reduzido, rAF represado —, o aviso aparece do mesmo jeito. Fosse
+   o contrário, a confirmação de "prompt copiado" poderia ficar
+   invisível justamente quando mais importa. */
+@keyframes aviso-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
 
 @layer utilities {
   .animate-gradient-pan {
@@ -485,6 +497,9 @@
   }
   .animate-line-travel {
     animation: line-travel 4.5s var(--ease-in-out-quart) infinite;
+  }
+  .animate-aviso {
+    animation: aviso-entra 0.35s var(--ease-out-expo);
   }
 }
 

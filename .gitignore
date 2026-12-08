@@ -43,6 +43,11 @@ Thumbs.db
 # .env.local — nada disso pode entrar no repositório.
 .env*
 
+# …menos o modelo sem valores, que documenta quais variáveis existem.
+# A negação precisa vir DEPOIS do `.env*` acima: a última regra que
+# casa é a que vale.
+!.env.example
+
 # Cartão da Apple Wallet. A chave privada e o certificado do Pass Type
 # ID valem como a assinatura da empresa: quem os tiver emite cartões em
 # nome da NEW WRLD. O que o gerador produz (wallet/build/) é derivado e
