@@ -332,13 +332,13 @@ Três coisas importam ao mexer nela:
 
 #### Ligar o banco de dados
 
-Sem Supabase, a biblioteca funciona em modo de reserva: serve os seis prompts
+Sem Supabase, a biblioteca funciona em modo de reserva: serve o acervo inicial
 de `src/data/labSeed.ts` e o painel mostra o que falta configurar. Para ligar:
 
 1. crie um projeto em [supabase.com](https://supabase.com) e rode
    [`supabase/schema.sql`](supabase/schema.sql) inteiro no SQL Editor dele —
    o arquivo cria a tabela, as políticas de segurança, o balde de imagens e,
-   opcionalmente, importa os seis prompts iniciais;
+   opcionalmente, importa o acervo inicial;
 2. em **Authentication → Users**, crie o usuário que vai entrar no painel;
 3. em **Settings → API**, copie _Project URL_ e a chave _anon public_;
 4. na Vercel, defina `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e publique

@@ -41,13 +41,23 @@ export default function PaginaPrompt() {
 
   const url = prompt ? absoluteUrl(caminhoPrompt(prompt.codigo)) : '';
 
+  /* og:image exige endereço absoluto. A capa pode vir das duas
+     formas: URL inteira, quando foi enviada ao Storage do Supabase
+     pelo painel, ou caminho do próprio site (`/lab/…`), quando é um
+     arquivo que nasceu com o projeto. */
+  const capaAbsoluta = prompt?.capa
+    ? /^https?:\/\//.test(prompt.capa)
+      ? prompt.capa
+      : absoluteUrl(prompt.capa)
+    : undefined;
+
   useDocumentHead({
     title: prompt
       ? `${prompt.codigo} · ${prompt.titulo} — ${site.name} LAB`
       : `Prompt não encontrado — ${site.name} LAB`,
     description: prompt?.descricao || undefined,
     path: prompt ? caminhoPrompt(prompt.codigo) : undefined,
-    image: prompt?.capa || undefined,
+    image: capaAbsoluta,
     /* Página de código inexistente não deve entrar no índice. */
     noindex: !prompt,
   });
@@ -116,13 +126,17 @@ export default function PaginaPrompt() {
           <p className="mt-4 text-lead text-slate-400">{prompt.descricao}</p>
         )}
 
-        {/* ── Capa ─────────────────────────────────────────────── */}
+        {/* ── Capa ─────────────────────────────────────────────────
+            16:10, o mesmo quadro do card da biblioteca. Quando a capa
+            é o cartaz do carrossel de origem, o título gravado nela
+            chega às bordas: um segundo recorte, mais fechado, comeria
+            justamente a linha que identifica o post. */}
         <Capa
           src={prompt.capa}
           codigo={prompt.codigo}
           titulo={prompt.titulo}
           prioritaria
-          className="mt-9 aspect-[16/9] w-full rounded-card border border-white/10"
+          className="mt-9 aspect-[16/10] w-full rounded-card border border-white/10"
         />
 
         {/* ── Resultado esperado ───────────────────────────────── */}

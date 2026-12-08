@@ -12,7 +12,7 @@
 --    2. as políticas de segurança (RLS) que separam visitante de
 --       administrador;
 --    3. o balde de imagens `lab`, público para leitura;
---    4. opcionalmente, os seis prompts que já estavam publicados.
+--    4. opcionalmente, o prompt que já estava publicado.
 --
 --  DEPOIS DE RODAR
 --    · Authentication → Users → Add user: crie o e-mail e a senha
@@ -190,74 +190,41 @@ create policy "administrador apaga imagem"
 
 
 -- ════════════════════════════════════════════════════════════════════
---  6. OPCIONAL — OS SEIS PROMPTS QUE JÁ ESTAVAM PUBLICADOS
+--  6. OPCIONAL — O PROMPT QUE JÁ ESTAVA PUBLICADO
 -- ════════════════════════════════════════════════════════════════════
 --
 --  Rode este bloco se quiser que o acervo inicial passe a viver no
---  banco (e possa ser editado pelo painel). São os mesmos textos de
---  `src/data/labSeed.ts`, com os mesmos códigos.
+--  banco (e possa ser editado pelo painel). É o mesmo texto de
+--  `src/data/labSeed.ts`, com o mesmo código.
 --
 --  Se NÃO rodar, nada se perde: a biblioteca continua servindo essa
 --  lista a partir do código, como reserva.
+--
+--  A capa aponta para um arquivo servido pelo próprio site
+--  (`public/lab/…`), e não pelo Storage do Supabase: é o cartaz do
+--  carrossel de origem, que nasceu com o projeto e não é trocado
+--  pelo painel. Capa enviada pelo painel grava uma URL do balde
+--  `lab`, e as duas formas convivem.
 --
 --  Rodar duas vezes não duplica: o código é único e o conflito é
 --  ignorado.
 
 insert into public.lab_prompts
-  (codigo, titulo, descricao, categoria, ferramenta, texto, instrucoes, status, criado_em)
+  (codigo, titulo, descricao, categoria, ferramenta, capa, texto, instrucoes, status, criado_em)
 values
   ('NW001',
-   'Papel e critério',
-   'Diga quem a IA é e qual é o critério de sucesso, em vez de só pedir a tarefa.',
-   'Técnicas de prompt', 'ChatGPT',
-   'Você é do financeiro de uma agência. Escreva um e-mail de cobrança de fatura vencida há 5 dias, pra um cliente antigo. Firme, sem ameaça, até 120 palavras, terminando com uma forma fácil de pagar hoje.',
-   'Troque o que está entre colchetes pelo seu caso. Mantenha o critério de tamanho e o fecho pedido: é o que impede a resposta genérica.',
-   'publicado', '2026-12-07T12:00:00Z'),
-
-  ('NW002',
-   'Mostre um exemplo',
-   'Dois exemplos do tom que você quer valem mais do que três parágrafos descrevendo esse tom.',
-   'Técnicas de prompt', 'ChatGPT',
-   E'Estes 2 títulos são o tom que eu quero:\n1. [cole um]\n2. [cole outro]\n\nEscreva mais 8 no mesmo tom e no mesmo tamanho.',
-   'Cole dois textos SEUS no lugar dos colchetes — de preferência os que você já aprovou alguma vez. O modelo copia o padrão que enxerga, não o que você descreve.',
-   'publicado', '2026-12-07T12:00:00Z'),
-
-  ('NW003',
-   'Contexto que só você tem',
-   'Quatro linhas antes de pedir qualquer coisa: para quem é, o que já falhou, a restrição e o veto.',
-   'Técnicas de prompt', 'ChatGPT',
-   E'Pra quem é: [idade, cidade, o que a pessoa já sabe]\nO que já tentei e não funcionou: [...]\nRestrição real: [prazo, orçamento, tamanho, canal]\nO que não pode aparecer: [...]',
-   'Cole este bloco acima do seu pedido. A linha que mais muda a resposta costuma ser a segunda — o que já tentou e não funcionou.',
-   'publicado', '2026-12-07T12:00:00Z'),
-
-  ('NW004',
-   'Peça o formato',
-   'Diga a forma da resposta — tabela, número de linhas, colunas — em vez de aceitar o texto corrido.',
-   'Técnicas de prompt', 'ChatGPT',
-   'Monte uma tabela de 10 linhas com as colunas: tema, formato, gancho de uma linha, chamada final. Sem introdução e sem conclusão.',
-   'Ajuste as colunas ao seu caso. O "sem introdução e sem conclusão" é o que corta os dois parágrafos de enrolação que vêm por padrão.',
-   'publicado', '2026-12-07T12:00:00Z'),
-
-  ('NW005',
-   'Mande ele perguntar antes',
-   'Cole no fim de qualquer pedido. Sozinha, esta linha conserta um prompt ruim.',
-   'Técnicas de prompt', 'ChatGPT',
-   'Antes de escrever, me faça as 3 perguntas que mais mudariam a sua resposta. Espere eu responder.',
-   'Funciona em cima de qualquer pedido, inclusive os mal escritos. Responda as três perguntas antes de deixar a IA escrever.',
-   'publicado', '2026-12-07T12:00:00Z'),
-
-  ('NW006',
-   'O molde das cinco técnicas juntas',
-   'A estrutura completa num bloco só: papel, tarefa, contexto, formato e as perguntas que faltam.',
-   'Técnicas de prompt', 'ChatGPT',
-   E'PAPEL: você é [quem]\nTAREFA: [o que, com número]\nCONTEXTO: [pra quem, o que já tentei, a restrição]\nFORMATO: [tabela, lista, tamanho]\nANTES DE COMEÇAR: me faça as 3 perguntas que faltam',
-   'Este é o esqueleto para qualquer pedido sério. Preencha os colchetes de cima para baixo e não pule a última linha.',
+   'O pedido completo, num bloco só',
+   'As cinco técnicas do carrossel reunidas: papel, contexto, exemplo, formato e as perguntas que faltam. Copie inteiro e envie de uma vez.',
+   'Técnicas de prompt', 'ChatGPT, Claude ou Gemini',
+   '/lab/nw001-carrossel-chatgpt-errado.webp',
+   E'PAPEL\nVocê é [quem: cargo, área, há quanto tempo faz isso].\n\nTAREFA\n[o que você quer, com número: 10 títulos, 1 e-mail, uma tabela de 5 linhas]\n\nCRITÉRIO DE SUCESSO\n[o que faz essa resposta prestar: tamanho, tom, o que ela precisa conseguir]\n\nCONTEXTO\nPra quem é: [idade, cidade, o que a pessoa já sabe]\nO que já tentei e não funcionou: [...]\nRestrição real: [prazo, orçamento, tamanho, canal]\nO que não pode aparecer: [...]\n\nO TOM QUE EU QUERO\n1. [cole um texto seu]\n2. [cole outro]\n\nFORMATO DA RESPOSTA\n[tabela com as colunas X, Y e Z / lista de 10 itens / e-mail de até 120 palavras]\nSem introdução e sem conclusão.\n\nANTES DE COMEÇAR\nMe faça as 3 perguntas que mais mudariam a sua resposta e espere eu responder.',
+   E'Copie o bloco inteiro e cole de uma vez só no chat — ele não é para ser enviado em partes.\n\nPreencha os colchetes de cima para baixo, com as suas palavras. Linha que não se aplica ao seu caso pode ser apagada; as duas que mais mudam a resposta são o que você já tentou e não funcionou, e os exemplos do tom que você quer — cole textos SEUS ali, de preferência os que você já aprovou alguma vez.\n\nNão apague a última linha. É ela que faz a IA perguntar antes de escrever, e sozinha ela conserta um pedido mal feito. Responda as três perguntas e só então deixe a resposta vir.',
    'publicado', '2026-12-07T12:00:00Z')
 
 on conflict (codigo) do nothing;
 
--- Adianta o contador para que o próximo cadastro seja NW007 e não
--- esbarre nos códigos acima. `max` lê o que existe de fato, então
+-- Adianta o contador para que o próximo cadastro seja NW002 e não
+-- esbarre no código acima. `max` lê o que existe de fato, então
 -- isto continua correto mesmo que o bloco anterior não tenha rodado.
 select setval(
   'lab_prompt_codigo_seq',

@@ -74,7 +74,7 @@ export function paraLinha(rascunho: RascunhoPrompt) {
  * Ordem da biblioteca: o mais recente primeiro.
  *
  * O desempate pelo código é o que mantém legível uma leva publicada
- * de uma vez — os seis prompts do mesmo carrossel têm o mesmo
+ * de uma vez — prompts do mesmo carrossel entram com o mesmo
  * instante e aparecem NW001, NW002, NW003… na ordem em que foram
  * ensinados, e não embaralhados.
  */

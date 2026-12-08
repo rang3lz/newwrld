@@ -2,7 +2,7 @@ import type { PromptLab } from '@/lib/lab/tipos';
 
 /**
  * ══════════════════════════════════════════════════════════════════
- *  NEW WRLD LAB — OS PROMPTS QUE JÁ ESTAVAM PUBLICADOS
+ *  NEW WRLD LAB — O PROMPT QUE JÁ ESTAVA PUBLICADO
  * ══════════════════════════════════════════════════════════════════
  *
  *  Este arquivo é a BASE INICIAL da biblioteca, não o lugar de
@@ -11,10 +11,13 @@ import type { PromptLab } from '@/lib/lab/tipos';
  *
  *  Ele existe por dois motivos:
  *
- *    1. CONTINUIDADE. Estes seis comandos já estavam no ar em
- *       /prompts, vindos do carrossel "Você não precisa de um
- *       ChatGPT melhor" (7 de dezembro de 2026). Eles são conteúdo
- *       real e foram preservados na troca de formato.
+ *    1. CONTINUIDADE. O conteúdo veio do carrossel "Você está usando
+ *       o ChatGPT errado" (7 de dezembro de 2026). As cinco técnicas
+ *       que ele ensina estavam aqui como cinco comandos soltos, mais
+ *       o molde que os reunia — seis cartões no total. Agora são UM
+ *       SÓ: um bloco que a pessoa copia inteiro e envia de uma vez,
+ *       que é como o prompt de fato se usa. Nenhum texto foi
+ *       inventado no caminho; o que havia foi reunido.
  *
  *    2. REDE DE SEGURANÇA. Enquanto o Supabase não estiver
  *       configurado — ou se ele estiver fora do ar —, a biblioteca
@@ -22,108 +25,77 @@ import type { PromptLab } from '@/lib/lab/tipos';
  *       banco responde, é ele que manda, e isto aqui deixa de ser
  *       lido. Ver `lib/lab/repositorio.ts`.
  *
- *  Para levar estes prompts para dentro do banco de uma vez, rode o
- *  bloco de INSERT que acompanha `supabase/schema.sql`: ele grava os
- *  mesmos seis com os mesmos códigos e adianta o contador para NW007.
+ *  Para levar este prompt para dentro do banco, rode o bloco de
+ *  INSERT que acompanha `supabase/schema.sql`: ele grava o mesmo
+ *  texto com o mesmo código e adianta o contador para NW002.
+ *
+ *  A CAPA é o próprio cartaz do carrossel de origem, recortado em
+ *  16:10 a partir do primeiro slide publicado
+ *  (`carrossel inst/carrosseis/2026-12-07-chatgpt-errado/publicar/01.png`,
+ *  fora do Git). É ela que diz, sem legenda nenhuma, de qual post
+ *  este prompt saiu.
  *
  *  ⚠️  NADA AQUI É FICTÍCIO. Campo que não tinha valor real ficou
- *      vazio de propósito — capa, link do Instagram, resultado
- *      esperado. A interface omite o que está vazio; não preencha
- *      com texto de exemplo só para "ficar completo".
+ *      vazio de propósito — link do Instagram, resultado esperado.
+ *      A interface omite o que está vazio; não preencha com texto de
+ *      exemplo só para "ficar completo".
  * ══════════════════════════════════════════════════════════════════
  */
 
-/** Data em que os seis foram ao ar no Instagram. */
+/** Data em que o carrossel de origem foi ao ar no Instagram. */
 const PUBLICADO_EM = '2026-12-07T12:00:00.000Z';
-
-/** Todos vieram do mesmo carrossel e se usam na mesma ferramenta. */
-const COMUM = {
-  categoria: 'Técnicas de prompt',
-  ferramenta: 'ChatGPT',
-  capa: '',
-  imagens: [] as string[],
-  resultado: '',
-  instagram: '',
-  status: 'publicado' as const,
-  criadoEm: PUBLICADO_EM,
-};
 
 export const promptsIniciais: PromptLab[] = [
   {
-    ...COMUM,
     id: 'seed-nw001',
     codigo: 'NW001',
-    titulo: 'Papel e critério',
+    titulo: 'O pedido completo, num bloco só',
     descricao:
-      'Diga quem a IA é e qual é o critério de sucesso, em vez de só pedir a tarefa.',
+      'As cinco técnicas do carrossel reunidas: papel, contexto, exemplo, ' +
+      'formato e as perguntas que faltam. Copie inteiro e envie de uma vez.',
+    categoria: 'Técnicas de prompt',
+    ferramenta: 'ChatGPT, Claude ou Gemini',
+    capa: '/lab/nw001-carrossel-chatgpt-errado.webp',
+    imagens: [],
     instrucoes:
-      'Troque o que está entre colchetes pelo seu caso. Mantenha o critério de tamanho e o fecho pedido: é o que impede a resposta genérica.',
-    texto: `Você é do financeiro de uma agência. Escreva um e-mail de cobrança de fatura vencida há 5 dias, pra um cliente antigo. Firme, sem ameaça, até 120 palavras, terminando com uma forma fácil de pagar hoje.`,
-  },
-  {
-    ...COMUM,
-    id: 'seed-nw002',
-    codigo: 'NW002',
-    titulo: 'Mostre um exemplo',
-    descricao:
-      'Dois exemplos do tom que você quer valem mais do que três parágrafos descrevendo esse tom.',
-    instrucoes:
-      'Cole dois textos SEUS no lugar dos colchetes — de preferência os que você já aprovou alguma vez. O modelo copia o padrão que enxerga, não o que você descreve.',
-    texto: `Estes 2 títulos são o tom que eu quero:
-1. [cole um]
-2. [cole outro]
+      'Copie o bloco inteiro e cole de uma vez só no chat — ele não é ' +
+      'para ser enviado em partes.\n\n' +
+      'Preencha os colchetes de cima para baixo, com as suas palavras. ' +
+      'Linha que não se aplica ao seu caso pode ser apagada; as duas que ' +
+      'mais mudam a resposta são o que você já tentou e não funcionou, e ' +
+      'os exemplos do tom que você quer — cole textos SEUS ali, de ' +
+      'preferência os que você já aprovou alguma vez.\n\n' +
+      'Não apague a última linha. É ela que faz a IA perguntar antes de ' +
+      'escrever, e sozinha ela conserta um pedido mal feito. Responda as ' +
+      'três perguntas e só então deixe a resposta vir.',
+    texto: `PAPEL
+Você é [quem: cargo, área, há quanto tempo faz isso].
 
-Escreva mais 8 no mesmo tom e no mesmo tamanho.`,
-  },
-  {
-    ...COMUM,
-    id: 'seed-nw003',
-    codigo: 'NW003',
-    titulo: 'Contexto que só você tem',
-    descricao:
-      'Quatro linhas antes de pedir qualquer coisa: para quem é, o que já falhou, a restrição e o veto.',
-    instrucoes:
-      'Cole este bloco acima do seu pedido. A linha que mais muda a resposta costuma ser a segunda — o que já tentou e não funcionou.',
-    texto: `Pra quem é: [idade, cidade, o que a pessoa já sabe]
+TAREFA
+[o que você quer, com número: 10 títulos, 1 e-mail, uma tabela de 5 linhas]
+
+CRITÉRIO DE SUCESSO
+[o que faz essa resposta prestar: tamanho, tom, o que ela precisa conseguir]
+
+CONTEXTO
+Pra quem é: [idade, cidade, o que a pessoa já sabe]
 O que já tentei e não funcionou: [...]
 Restrição real: [prazo, orçamento, tamanho, canal]
-O que não pode aparecer: [...]`,
-  },
-  {
-    ...COMUM,
-    id: 'seed-nw004',
-    codigo: 'NW004',
-    titulo: 'Peça o formato',
-    descricao:
-      'Diga a forma da resposta — tabela, número de linhas, colunas — em vez de aceitar o texto corrido.',
-    instrucoes:
-      'Ajuste as colunas ao seu caso. O "sem introdução e sem conclusão" é o que corta os dois parágrafos de enrolação que vêm por padrão.',
-    texto: `Monte uma tabela de 10 linhas com as colunas: tema, formato, gancho de uma linha, chamada final. Sem introdução e sem conclusão.`,
-  },
-  {
-    ...COMUM,
-    id: 'seed-nw005',
-    codigo: 'NW005',
-    titulo: 'Mande ele perguntar antes',
-    descricao:
-      'Cole no fim de qualquer pedido. Sozinha, esta linha conserta um prompt ruim.',
-    instrucoes:
-      'Funciona em cima de qualquer pedido, inclusive os mal escritos. Responda as três perguntas antes de deixar a IA escrever.',
-    texto: `Antes de escrever, me faça as 3 perguntas que mais mudariam a sua resposta. Espere eu responder.`,
-  },
-  {
-    ...COMUM,
-    id: 'seed-nw006',
-    codigo: 'NW006',
-    titulo: 'O molde das cinco técnicas juntas',
-    descricao:
-      'A estrutura completa num bloco só: papel, tarefa, contexto, formato e as perguntas que faltam.',
-    instrucoes:
-      'Este é o esqueleto para qualquer pedido sério. Preencha os colchetes de cima para baixo e não pule a última linha.',
-    texto: `PAPEL: você é [quem]
-TAREFA: [o que, com número]
-CONTEXTO: [pra quem, o que já tentei, a restrição]
-FORMATO: [tabela, lista, tamanho]
-ANTES DE COMEÇAR: me faça as 3 perguntas que faltam`,
+O que não pode aparecer: [...]
+
+O TOM QUE EU QUERO
+1. [cole um texto seu]
+2. [cole outro]
+
+FORMATO DA RESPOSTA
+[tabela com as colunas X, Y e Z / lista de 10 itens / e-mail de até 120 palavras]
+Sem introdução e sem conclusão.
+
+ANTES DE COMEÇAR
+Me faça as 3 perguntas que mais mudariam a sua resposta e espere eu responder.`,
+    resultado: '',
+    instagram: '',
+    status: 'publicado',
+    criadoEm: PUBLICADO_EM,
   },
 ];

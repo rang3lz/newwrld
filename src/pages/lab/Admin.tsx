@@ -525,7 +525,7 @@ function ConfiguracaoPendente() {
       <p className="mt-3 text-[0.875rem] leading-relaxed text-slate-300">
         O painel precisa de um projeto Supabase para guardar os prompts e as
         imagens. Enquanto ele não existir, a biblioteca pública continua no ar com
-        os seis prompts que já estavam publicados.
+        o acervo que já estava publicado.
       </p>
 
       <ol className="mt-6 space-y-3 text-[0.875rem] leading-relaxed text-slate-300">
