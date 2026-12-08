@@ -17,6 +17,7 @@ const Privacy = lazy(() => import('@/pages/Privacy'));
 const Terms = lazy(() => import('@/pages/Terms'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const Links = lazy(() => import('@/pages/Links'));
+const Prompts = lazy(() => import('@/pages/Prompts'));
 
 /**
  * Restaura a posição de rolagem entre rotas e resolve âncoras
@@ -59,16 +60,19 @@ export default function App() {
   const isHome = pathname === '/';
 
   /**
-   * `/links` é a página do link da bio do Instagram: uma porta de
-   * entrada, não uma página do site. Ela traz o próprio layout e
-   * dispensa a moldura institucional — cabeçalho, rodapé, preloader,
-   * barra de progresso e botão flutuante. Só as brasas do fundo
-   * continuam, porque são as "partículas luminosas" do cenário dela.
+   * Duas rotas vivem FORA da moldura institucional — cabeçalho,
+   * rodapé, preloader, barra de progresso e botão flutuante. Só as
+   * brasas do fundo continuam, porque são as "partículas luminosas"
+   * do cenário delas.
+   *
+   *   `/links`    porta de entrada do Instagram, não página do site;
+   *   `/prompts`  bancada de trabalho interna das artes do Instagram.
    *
    * Nada do site muda por causa disto: a bandeira apenas OMITE
-   * componentes numa rota nova.
+   * componentes em rotas que não são do site.
    */
-  const chrome = pathname !== '/links';
+  const semChrome = ['/links', '/prompts'];
+  const chrome = !semChrome.includes(pathname);
 
   return (
     <>
@@ -97,6 +101,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/links" element={<Links />} />
+            <Route path="/prompts" element={<Prompts />} />
             <Route path="/politica-de-privacidade" element={<Privacy />} />
             <Route path="/termos-de-uso" element={<Terms />} />
             <Route path="*" element={<NotFound />} />

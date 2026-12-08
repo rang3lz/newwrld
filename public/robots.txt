@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /politica-de-privacidade
 Disallow: /termos-de-uso
+Disallow: /prompts
 
 Sitemap: https://new-wrld.vercel.app/sitemap.xml
