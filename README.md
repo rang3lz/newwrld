@@ -253,36 +253,36 @@ location / {
 ├─ Imagens/                    Arquivos originais da marca (fonte da verdade)
 ├─ public/                     Servido como está: favicons, robots, manifest
 ├─ supabase/
-│  └─ schema.sql               Tabela, políticas e balde do NEW WRLD LAB
+│  └─ schema.sql               Banco do NEW WRLD LAB (área desligada)
 ├─ scripts/
 │  └─ optimize-images.mjs      Pipeline WebP + favicons + Open Graph
 └─ src/
    ├─ config/
    │  ├─ site.ts               ⭐ Contatos, redes, integrações, navegação
    │  ├─ links.ts              ⭐ Botões da página /links (link da bio)
-   │  └─ lab.ts                ⭐ Textos e menu do NEW WRLD LAB
+   │  └─ lab.ts                Textos do NEW WRLD LAB (área desligada)
    ├─ data/
    │  ├─ solutions.ts          As 8 soluções e o desenho do bento grid
    │  ├─ projects.ts           Projetos conceituais do portfólio
    │  ├─ previewTemplates.ts   Textos da prévia instantânea (#previa)
-   │  ├─ labSeed.ts            Acervo inicial do LAB e rede de segurança
+   │  ├─ labSeed.ts            Acervo inicial do LAB (área desligada)
    │  └─ content.ts            Pilares, método, diferenciais, FAQ
    ├─ assets/
    │  ├─ images/               WebP gerados pelo pipeline
    │  └─ lqip.json             Miniaturas embutidas para carregamento suave
    ├─ styles/index.css         Tokens, utilitários e animações da marca
    ├─ lib/
-   │  ├─ lab/                  Dados do LAB: leitura, escrita, categorias
+   │  ├─ lab/                  Dados do LAB — área desligada, código mantido
    │  └─ …                     Helpers puros (cn, máscaras, scroll, motion)
    ├─ hooks/                   Movimento reduzido, seção ativa, spotlight…
    ├─ components/
    │  ├─ ui/                   Primitivas: Button, Container, GlowCard…
    │  ├─ layout/               Header, Footer, Preloader, Embers, FAB
    │  ├─ links/                Cartões e cenário da página /links
-   │  ├─ lab/                  Cabeçalho, cards e painel do NEW WRLD LAB
+   │  ├─ lab/                  Peças do LAB — área desligada, código mantido
    │  └─ sections/             Uma seção da home por arquivo
    ├─ pages/
-   │  ├─ lab/                  Biblioteca, página de prompt e painel
+   │  ├─ lab/                  Telas do LAB — área desligada, código mantido
    │  └─ …                     Home, Links, Privacy, Terms, NotFound
    ├─ App.tsx                  Rotas e camadas globais
    └─ main.tsx                 Ponto de entrada
@@ -302,10 +302,24 @@ location / {
 | Cores, fontes, espaçamentos      | `src/styles/index.css` (bloco `@theme`) |
 | Itens do menu                    | `src/config/site.ts` → `navigation`   |
 | Botões da página `/links`        | `src/config/links.ts`                 |
-| Textos do NEW WRLD LAB           | `src/config/lab.ts`                   |
-| Prompts do LAB                   | o painel em `/prompts/admin` (não o código) |
 
-### O NEW WRLD LAB — a biblioteca de prompts (`/prompts`)
+### O NEW WRLD LAB — a biblioteca de prompts (`/prompts`) — **DESLIGADA**
+
+> **Fora do ar desde 8 de dezembro de 2026.** A biblioteca falava com quem quer
+> executar sozinho — educador, desenvolvedor, curioso de IA. O público da NEW
+> WRLD é o empresário que contrata, então a área foi desligada em vez de
+> continuar atraindo gente que não vai comprar.
+>
+> **Desligada, não apagada.** As rotas saíram de `src/App.tsx` e `/prompts*`
+> redireciona para a home; o sitemap e o `robots.txt` já não a mencionam. O
+> código continua inteiro em `src/pages/lab`, `src/components/lab`,
+> `src/lib/lab`, `src/config/lab.ts`, `src/data/labSeed.ts` e
+> `supabase/schema.sql` — e, como nada mais o importa, ele não entra no pacote
+> publicado: o visitante não baixa um byte dele. Para religar, devolva os
+> `lazy` e as rotas em `src/App.tsx`, a entrada do sitemap e a regra do
+> robots.txt.
+>
+> O resto desta seção descreve como ela funciona, para o dia em que voltar.
 
 Área irmã do site, com cabeçalho, menu e rodapé próprios. O seguidor vê um
 código na legenda do carrossel (`NW001`), chega aqui e copia o comando — sem
@@ -594,8 +608,8 @@ Três regras ao mexer:
 | 5 | Textos legais são modelo-base. | Revisar com apoio jurídico |
 | 6 | A prévia cobre seis segmentos fixos. Quem não se encaixa escolhe o mais próximo. | Acrescentar um segmento em `previewTemplates.ts` |
 | 7 | O único canal sem endereço próprio é o e-mail: `suporte.newwrld@gmail.com` é Gmail, não um domínio da marca. | Registrar domínio próprio e migrar a caixa |
-| 8 | A prévia de compartilhamento de um prompt (`/prompts/nw001`) usa a imagem padrão do site no WhatsApp, no Facebook e no LinkedIn. Esses robôs leem o HTML cru, antes de o React rodar; só o Google executa o JavaScript e enxerga a capa do prompt. | Renderizar no servidor ou pré-gerar o HTML de cada prompt |
-| 9 | Quem abrir `/prompts/nw001` direto baixa o acervo inteiro para mostrar um prompt. Com algumas dezenas é irrelevante; com centenas, deixa de ser. | Paginar a biblioteca e buscar o prompt avulso pelo código |
+| 8 | _(em suspenso — a área está desligada)_ A prévia de compartilhamento de um prompt (`/prompts/nw001`) usa a imagem padrão do site no WhatsApp, no Facebook e no LinkedIn. Esses robôs leem o HTML cru, antes de o React rodar; só o Google executa o JavaScript e enxerga a capa do prompt. | Renderizar no servidor ou pré-gerar o HTML de cada prompt |
+| 9 | _(em suspenso — a área está desligada)_ Quem abrir `/prompts/nw001` direto baixa o acervo inteiro para mostrar um prompt. Com algumas dezenas é irrelevante; com centenas, deixa de ser. | Paginar a biblioteca e buscar o prompt avulso pelo código |
 
 ---
 

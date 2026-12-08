@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Preloader } from '@/components/layout/Preloader';
@@ -18,13 +18,21 @@ const Terms = lazy(() => import('@/pages/Terms'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const Links = lazy(() => import('@/pages/Links'));
 
-/* NEW WRLD LAB — área irmã, com moldura própria. Carrega em pedaços
-   separados: quem chega pela home não baixa a biblioteca, e quem
-   chega pela biblioteca não baixa o painel administrativo. */
-const LabLayout = lazy(() => import('@/pages/lab/LabLayout'));
-const Biblioteca = lazy(() => import('@/pages/lab/Biblioteca'));
-const PaginaPrompt = lazy(() => import('@/pages/lab/PaginaPrompt'));
-const Admin = lazy(() => import('@/pages/lab/Admin'));
+/* ──────────────────────────────────────────────────────────────────
+   O NEW WRLD LAB (/prompts) ESTÁ DESLIGADO
+   ──────────────────────────────────────────────────────────────────
+   A biblioteca de prompts falava com quem quer executar sozinho —
+   educador, desenvolvedor, curioso de IA. O público da NEW WRLD é o
+   empresário que contrata, e por isso a área saiu do ar em 8 de
+   dezembro de 2026.
+
+   Desligada, não apagada: as páginas seguem em `src/pages/lab`, os
+   dados em `src/lib/lab` e o banco em `supabase/schema.sql`. Como
+   nada mais as importa, elas não entram no pacote publicado — o
+   visitante não baixa um byte delas. Para religar, basta devolver os
+   `lazy` e as rotas abaixo, a entrada do sitemap e a linha do
+   robots.txt.
+   ────────────────────────────────────────────────────────────────── */
 
 /**
  * Restaura a posição de rolagem entre rotas e resolve âncoras
@@ -67,21 +75,16 @@ export default function App() {
   const isHome = pathname === '/';
 
   /**
-   * Duas áreas vivem FORA da moldura institucional — cabeçalho,
-   * rodapé, preloader, barra de progresso e botão flutuante. Só as
-   * brasas do fundo continuam, porque são as "partículas luminosas"
-   * do cenário delas.
-   *
-   *   `/links`     porta de entrada do Instagram, não página do site;
-   *   `/prompts…`  o NEW WRLD LAB, que tem cabeçalho e rodapé
-   *                próprios — a navegação dele é independente da do
-   *                site institucional, e as duas molduras empilhadas
-   *                dariam dois menus na mesma tela.
+   * `/links` vive FORA da moldura institucional — cabeçalho, rodapé,
+   * preloader, barra de progresso e botão flutuante. É a porta de
+   * entrada do Instagram, não uma página do site. Só as brasas do
+   * fundo continuam, porque são as "partículas luminosas" do cenário
+   * dela.
    *
    * Nada do site muda por causa disto: a bandeira apenas OMITE
    * componentes em rotas que não são do site.
    */
-  const chrome = pathname !== '/links' && !pathname.startsWith('/prompts');
+  const chrome = pathname !== '/links';
 
   return (
     <>
@@ -111,14 +114,10 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/links" element={<Links />} />
 
-            {/* O painel vem ANTES do layout público para que
-                /prompts/admin não seja lido como o código de um
-                prompt pela rota dinâmica abaixo. */}
-            <Route path="/prompts/admin" element={<Admin />} />
-            <Route path="/prompts" element={<LabLayout />}>
-              <Route index element={<Biblioteca />} />
-              <Route path=":codigo" element={<PaginaPrompt />} />
-            </Route>
+            {/* A biblioteca de prompts saiu do ar. Quem guardou um
+                endereço dela — /prompts, /prompts/nw001, o painel —
+                cai na home, e não numa página de erro. */}
+            <Route path="/prompts/*" element={<Navigate to="/" replace />} />
 
             <Route path="/politica-de-privacidade" element={<Privacy />} />
             <Route path="/termos-de-uso" element={<Terms />} />

@@ -3,8 +3,9 @@ Allow: /
 Disallow: /politica-de-privacidade
 Disallow: /termos-de-uso
 
-# O painel do NEW WRLD LAB. A biblioteca (/prompts) é pública e deve
-# ser indexada; só a ferramenta de cadastro fica fora do buscador.
-Disallow: /prompts/admin
+# A biblioteca de prompts saiu do ar em 8/12/2026. Os endereços
+# /prompts* redirecionam para a home — NÃO bloqueie por aqui: o robô
+# precisa poder visitar para enxergar o redirecionamento e tirar as
+# páginas antigas do índice sozinho.
 
 Sitemap: https://new-wrld.vercel.app/sitemap.xml
