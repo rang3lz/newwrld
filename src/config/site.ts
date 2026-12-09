@@ -105,8 +105,12 @@ export const contact: Contact = {
   whatsappMessage:
     'Olá! Vim pelo site da NEW WRLD e gostaria de conversar sobre um projeto.',
 
-  /** E-mail comercial. Ex.: 'contato@newwrld.com.br' */
-  email: 'suporte.newwrld@gmail.com',
+  /**
+   * E-mail comercial. Caixa própria na Hostinger, no domínio da marca
+   * — o mesmo de `site.url`. O antigo `suporte.newwrld@gmail.com`, que
+   * era Gmail, saiu do site em 09/12/2026.
+   */
+  email: 'contato@newwrld.com.br',
 
   /** Telefone exibido (formatação livre). Ex.: '(11) 99999-9999' */
   phone: '',

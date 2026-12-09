@@ -607,7 +607,7 @@ Três regras ao mexer:
 | 4 | Sem analytics. Os campos existem em `integrations`, mas nada é carregado. | Adicionar o script desejado no `index.html` |
 | 5 | Textos legais são modelo-base. | Revisar com apoio jurídico |
 | 6 | A prévia cobre seis segmentos fixos. Quem não se encaixa escolhe o mais próximo. | Acrescentar um segmento em `previewTemplates.ts` |
-| 7 | O único canal sem endereço próprio é o e-mail: `suporte.newwrld@gmail.com` é Gmail, não um domínio da marca. | Registrar domínio próprio e migrar a caixa |
+| 7 | ~~O único canal sem endereço próprio é o e-mail.~~ Resolvido em 09/12/2026: `contato@newwrld.com.br`, caixa própria na Hostinger. | — |
 | 8 | _(em suspenso — a área está desligada)_ A prévia de compartilhamento de um prompt (`/prompts/nw001`) usa a imagem padrão do site no WhatsApp, no Facebook e no LinkedIn. Esses robôs leem o HTML cru, antes de o React rodar; só o Google executa o JavaScript e enxerga a capa do prompt. | Renderizar no servidor ou pré-gerar o HTML de cada prompt |
 | 9 | _(em suspenso — a área está desligada)_ Quem abrir `/prompts/nw001` direto baixa o acervo inteiro para mostrar um prompt. Com algumas dezenas é irrelevante; com centenas, deixa de ser. | Paginar a biblioteca e buscar o prompt avulso pelo código |
 
