@@ -201,7 +201,7 @@ function buildPassJson() {
         {
           key: 'instagram',
           label: 'INSTAGRAM',
-          value: social.instagram ? '@newwrld.ofc' : '',
+          value: social.instagram ? '@newwrld.ia' : '',
         },
         {
           key: 'local',

@@ -89,8 +89,8 @@ export const attendants: Attendant[] = [
  * exibido. Vazio em `url` → botão desativado.
  */
 export const instagram = {
-  url: 'https://www.instagram.com/newwrld.ofc/',
-  handle: '@newwrld.ofc',
+  url: 'https://www.instagram.com/newwrld.ia/',
+  handle: '@newwrld.ia',
 };
 
 /**

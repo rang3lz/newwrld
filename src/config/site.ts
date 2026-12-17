@@ -152,7 +152,7 @@ export const contact: Contact = {
  * ───────────────────────────────────────────────────────────────────
  */
 export const social: Social = {
-  instagram: 'https://instagram.com/newwrld.ofc',
+  instagram: 'https://instagram.com/newwrld.ia',
   linkedin: '', // ex.: 'https://linkedin.com/company/newwrld' — não existe ainda
   behance: '', // sem consumidor no rodapé; ao preencher, veja Footer.tsx
   youtube: '', // não existe ainda
